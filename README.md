@@ -126,6 +126,56 @@ Este projeto está licenciado sob a licença MIT — veja o arquivo [LICENSE](LI
 
 Criado como um curso 100% original e gratuito para a comunidade de desenvolvimento web em português.
 
+## Como este site foi construído, passo a passo
+
+Este projeto foi criado com o auxílio da Claude (Anthropic), a partir de um único pedido: montar um curso gratuito e completo de front-end, publicado no GitHub Pages. Veja abaixo exatamente como o site saiu do zero até ficar no ar.
+
+**1. Planejamento da estrutura**
+Antes de escrever qualquer página, foi definida a arquitetura do projeto: 10 aulas, organizadas em `index.html` (Aula 1, na raiz) e `pages/*.html` (Aulas 2 a 10), além das pastas `css/`, `js/`, `images/`, `assets/` e `favicon/` — a mesma estrutura descrita acima em [Estrutura de pastas](#estrutura-de-pastas).
+
+**2. Escolha do nome do projeto**
+Antes de criar o repositório, foram testados nomes curtos e fáceis de lembrar (`codigozero`, `webzero`, `primeiralinha`, `iniciaweb`, `devzero`) verificando com `gh repo view` quais já estavam em uso na conta do GitHub. `codigozero` foi o escolhido — remete a "começar do zero" e é curto de digitar.
+
+**3. Construção do "design system" compartilhado**
+Foi criada primeiro a base visual e de comportamento usada por todas as páginas:
+- `css/style.css`: reset, variáveis de cor (com suporte a modo claro e escuro via `data-theme` e `prefers-color-scheme`), tipografia, layout do cabeçalho fixo, menu responsivo, cards, blocos de código, callouts, tabelas, exercícios e rodapé.
+- `js/main.js`: alternância de modo escuro (salva a escolha em `localStorage`), menu mobile, barra de progresso de leitura, botão "voltar ao topo", busca no cabeçalho e o cálculo do progresso do curso.
+- `js/search-data.js`: um índice simples com título, descrição e palavras-chave de cada aula, usado pela busca.
+- `favicon/favicon.svg` e os diagramas SVG em `images/` (feitos à mão, sem depender de imagens externas).
+
+**4. Página de referência**
+`index.html` e `pages/o-que-e-frontend.html` foram escritas primeiro, à mão, para servir de **modelo**: cabeçalho, menu, breadcrumb, rodapé e a forma como cada aula deveria apresentar teoria + código comentado + exemplo visual. Todas as demais aulas replicam exatamente essa estrutura.
+
+**5. Geração do conteúdo das demais aulas**
+Com o modelo definido, as 8 aulas restantes (VS Code, HTML, CSS, JavaScript, Projeto Prático, Git e GitHub, GitHub Pages, Exercícios e Desafios) foram escritas em paralelo, cada uma seguindo rigorosamente a página de referência (mesmo cabeçalho, menu, classes de CSS e padrão de código comentado), apenas com o conteúdo pedagógico específico de cada tema.
+
+**6. Revisão de consistência**
+Depois que todas as páginas existiam, foi feita uma checagem específica em cada arquivo:
+- Se o item certo do menu está marcado como "página atual" (`aria-current="page"`) em cada aula.
+- Se a sequência de "aula anterior / próxima aula" fecha corretamente do início ao fim (Início → ... → Exercícios → volta ao Início).
+- Se não sobrou nenhum `<style>` solto fora de `css/style.css`.
+- Se não há IDs de elementos duplicados nas aulas com demonstrações interativas (JavaScript, Projeto Prático).
+- Se os caminhos de `css/style.css`, `js/main.js` e das imagens estão corretos tanto na raiz quanto dentro de `pages/`.
+
+**7. Controle de versão e publicação**
+Com o site revisado, o projeto foi colocado no Git e publicado:
+
+```bash
+git init -b main
+git add -A
+git commit -m "Cria curso codigozero: HTML, CSS e JavaScript do zero"
+gh repo create Frostbr00/codigozero --public --source=. --remote=origin --push
+```
+
+**8. Ativação do GitHub Pages**
+Por fim, o GitHub Pages foi ativado apontando para a branch `main` e a raiz do repositório, o que gerou o link público `https://frostbr00.github.io/codigozero/`:
+
+```bash
+gh api -X POST repos/Frostbr00/codigozero/pages -f "source[branch]=main" -f "source[path]=/"
+```
+
+A partir daí, qualquer atualização enviada com `git push` para a branch `main` é publicada automaticamente pelo GitHub Pages em 1 a 2 minutos — veja a **Aula 9 — GitHub Pages** para o passo a passo detalhado desse processo.
+
 ## Perguntas frequentes (FAQ)
 
 **Preciso saber programar para começar?**
