@@ -120,11 +120,11 @@ Sugestões de contribuição: correções de texto, novos exercícios, melhorias
 
 ## Licença
 
-Este projeto está licenciado sob a licença MIT — veja o arquivo [LICENSE](LICENSE) para mais detalhes. Isso significa que você pode usar, copiar, modificar e distribuir este material livremente, inclusive para fins comerciais, desde que mantenha o aviso de copyright original.
+Este projeto está licenciado sob a licença MIT, de autoria de **Abner Salatiel de Oliveira** — veja o arquivo [LICENSE](LICENSE) para mais detalhes. Isso significa que você pode usar, copiar, modificar e distribuir este material livremente, inclusive para fins comerciais, desde que mantenha o aviso de copyright original.
 
 ## Créditos
 
-Criado como um curso 100% original e gratuito para a comunidade de desenvolvimento web em português.
+Criado por **Abner Salatiel de Oliveira** ([@Frostbr00](https://github.com/Frostbr00)) como um curso 100% original e gratuito para a comunidade de desenvolvimento web em português.
 
 ## Como este site foi construído, passo a passo
 
