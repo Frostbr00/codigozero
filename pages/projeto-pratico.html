@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projeto Prático — Blog — codigozero</title>
+  <meta name="description" content="Construa um blog completo do zero usando apenas HTML, CSS e JavaScript: lista de posts em cards e um campo de busca que filtra em tempo real.">
+  <link rel="icon" type="image/svg+xml" href="../favicon/favicon.svg">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-lesson-id="projeto">
+  <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo</a>
+  <div class="reading-progress"><div class="reading-progress__bar" data-reading-progress></div></div>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="../index.html">
+        <span class="brand__mark" aria-hidden="true">&lt;/&gt;</span>
+        codigozero
+      </a>
+
+      <button class="icon-btn nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+
+      <nav class="main-nav" id="menu-principal" data-main-nav aria-label="Navegação principal">
+        <ul class="main-nav__list">
+          <li><a class="main-nav__link" href="../index.html">Início</a></li>
+          <li><a class="main-nav__link" href="o-que-e-frontend.html">O que é Front-end</a></li>
+          <li><a class="main-nav__link" href="vscode.html">VS Code</a></li>
+          <li><a class="main-nav__link" href="html.html">HTML</a></li>
+          <li><a class="main-nav__link" href="css.html">CSS</a></li>
+          <li><a class="main-nav__link" href="javascript.html">JavaScript</a></li>
+          <li><a class="main-nav__link" href="projeto-pratico.html" aria-current="page">Projeto Prático</a></li>
+          <li><a class="main-nav__link" href="git-github.html">Git e GitHub</a></li>
+          <li><a class="main-nav__link" href="github-pages.html">GitHub Pages</a></li>
+          <li><a class="main-nav__link" href="exercicios.html">Exercícios</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <div class="search-wrap">
+          <button class="icon-btn" data-search-toggle aria-label="Buscar no curso">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          </button>
+          <div class="search-box" data-search-box>
+            <input type="search" data-search-input placeholder="Buscar aulas..." aria-label="Buscar aulas">
+            <div class="search-results" data-search-results></div>
+          </div>
+        </div>
+        <button class="icon-btn" data-theme-toggle aria-pressed="false" aria-label="Alternar modo escuro">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="breadcrumb container" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="../index.html">Início</a></li>
+      <li aria-current="page">Projeto Prático</li>
+    </ol>
+  </nav>
+
+  <main id="conteudo-principal">
+    <section class="page-hero container">
+      <span class="eyebrow">Aula 07</span>
+      <h1>Projeto Prático: um Blog do Zero</h1>
+      <p class="lede">Chegou a hora de juntar tudo o que você aprendeu até aqui — HTML, CSS e JavaScript — em um projeto real. Nesta aula vamos construir, passo a passo, um mini blog: uma lista de posts em cards e um campo de busca que filtra os resultados em tempo real, sem recarregar a página.</p>
+    </section>
+
+    <section class="container">
+      <h2>1. Planejando o projeto</h2>
+      <p>Antes de sair digitando código, vale parar um minuto para planejar o que vamos construir. Nosso blog vai ter:</p>
+      <ul class="list-check">
+        <li>Um <strong>cabeçalho</strong> com o título do blog.</li>
+        <li>Um <strong>campo de busca</strong> onde a pessoa digita e a lista de posts é filtrada instantaneamente.</li>
+        <li>Uma <strong>lista de posts</strong>, cada um em um card com título, resumo e categoria.</li>
+        <li>Um <strong>rodapé</strong> simples com informações de direitos autorais.</li>
+      </ul>
+      <p>Para organizar o projeto na sua máquina, crie uma pasta (por exemplo, <code>meu-blog</code>) com três arquivos dentro dela:</p>
+      <div class="code-block">
+        <span class="code-block__label">estrutura</span>
+        <pre><code>meu-blog/
+├── index.html   → a estrutura da página (o "esqueleto")
+├── style.css    → a aparência (cores, espaçamentos, cards)
+└── script.js    → o comportamento (dados dos posts e busca)</code></pre>
+      </div>
+      <p>Essa separação — HTML para estrutura, CSS para estilo e JS para comportamento — é a mesma que você já vem usando desde a primeira aula. Vamos construir os três arquivos juntos, um de cada vez.</p>
+      <div class="callout callout--dica">
+        <p class="callout__title">💡 Dica</p>
+        <p>Digite o código dos exemplos você mesmo(a), em vez de copiar e colar. Digitar ajuda a memorizar a sintaxe e você aprende muito mais rápido percebendo (e corrigindo) os próprios erros de digitação.</p>
+      </div>
+    </section>
+
+    <section class="container">
+      <h2>2. Estrutura HTML do blog</h2>
+      <p>Comece pelo <code>index.html</code>. Ele vai ter um <code>&lt;header&gt;</code> com o título, um <code>&lt;main&gt;</code> com o campo de busca e o container onde os posts vão aparecer, e um <code>&lt;footer&gt;</code>. Repare que a lista de posts começa <strong>vazia</strong> — quem preenche ela é o JavaScript, mais adiante.</p>
+      <div class="code-block">
+        <span class="code-block__label">index.html</span>
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="pt-BR"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;Meu Blog&lt;/title&gt;
+  &lt;!-- Liga o arquivo de estilos que vamos criar no passo 3 --&gt;
+  &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+  &lt;!-- Cabeçalho do blog --&gt;
+  &lt;header class="blog-header"&gt;
+    &lt;h1&gt;Meu Blog&lt;/h1&gt;
+    &lt;p&gt;Anotações e aprendizados sobre desenvolvimento web&lt;/p&gt;
+  &lt;/header&gt;
+
+  &lt;main class="blog-main"&gt;
+
+    &lt;!-- Campo de busca: o JS vai "escutar" o que é digitado aqui --&gt;
+    &lt;input
+      type="text"
+      id="busca"
+      placeholder="Buscar por título ou categoria..."
+    &gt;
+
+    &lt;!-- Container onde os posts serão inseridos pelo JavaScript --&gt;
+    &lt;div id="lista-posts"&gt;&lt;/div&gt;
+
+  &lt;/main&gt;
+
+  &lt;footer class="blog-footer"&gt;
+    &lt;p&gt;&amp;copy; 2026 Meu Blog — feito com HTML, CSS e JavaScript&lt;/p&gt;
+  &lt;/footer&gt;
+
+  &lt;!-- Liga o arquivo de comportamento, sempre por último --&gt;
+  &lt;script src="script.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      </div>
+      <p>Repare que o <code>&lt;div id="lista-posts"&gt;</code> é o elemento mais importante desse HTML: é nele que o JavaScript vai injetar os posts, e é ele que vamos "esvaziar e reconstruir" toda vez que a busca mudar.</p>
+    </section>
+
+    <section class="container">
+      <h2>3. Estilizando com CSS</h2>
+      <p>Agora vamos ao <code>style.css</code>. A ideia é usar <strong>Flexbox</strong> para organizar os posts em cards que se acomodam lado a lado quando há espaço, e empilham em telas menores.</p>
+      <div class="code-block">
+        <span class="code-block__label">style.css</span>
+        <pre><code>/* Reset simples para começar do zero */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f4f4f8;
+  color: #222;
+  line-height: 1.6;
+}
+
+/* Cabeçalho do blog */
+.blog-header {
+  background-color: #4f46e5;
+  color: #fff;
+  padding: 2rem 1rem;
+  text-align: center;
+}
+
+/* Área principal, com um limite de largura confortável para leitura */
+.blog-main {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+}
+
+/* Campo de busca */
+#busca {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+}
+
+/* Container dos posts: Flexbox permite "quebrar linha" sozinho */
+#lista-posts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* Cada post é um card individual */
+.post-card {
+  background-color: #fff;
+  border: 1px solid #e0e0e8;
+  border-radius: 10px;
+  padding: 1.25rem;
+  flex: 1 1 100%; /* ocupa a linha toda por padrão (celular) */
+}
+
+/* Em telas maiores, cada card ocupa cerca de metade da largura */
+@media (min-width: 600px) {
+  .post-card {
+    flex: 1 1 calc(50% - 1rem);
+  }
+}
+
+.post-card__categoria {
+  display: inline-block;
+  background-color: #eef0fd;
+  color: #4f46e5;
+  font-size: 0.75rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  margin-bottom: 0.5rem;
+}
+
+.post-card h2 {
+  font-size: 1.15rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Rodapé */
+.blog-footer {
+  text-align: center;
+  padding: 1.5rem;
+  color: #666;
+  font-size: 0.85rem;
+}</code></pre>
+      </div>
+      <p>Note que a classe <code>.post-card</code> ainda não existe em nenhum HTML — ela vai ser aplicada pelo JavaScript quando ele criar cada post dinamicamente, no passo 5.</p>
+    </section>
+
+    <section class="container">
+      <h2>4. Dados dos posts em JavaScript</h2>
+      <p>Em vez de escrever cada post manualmente no HTML, vamos guardar os posts como <strong>dados</strong> em um array de objetos, dentro do <code>script.js</code>. Cada post tem um <code>título</code>, um <code>resumo</code> e uma <code>categoria</code>.</p>
+      <div class="code-block">
+        <span class="code-block__label">script.js (parte 1)</span>
+        <pre><code>// Array com os posts do blog.
+// Cada post é um objeto com três informações: titulo, resumo e categoria.
+const posts = [
+  {
+    titulo: "Minha primeira página HTML",
+    resumo: "Como criar o primeiro arquivo .html e entender as tags básicas de estrutura.",
+    categoria: "HTML"
+  },
+  {
+    titulo: "Entendendo Flexbox",
+    resumo: "Um guia simples para organizar elementos lado a lado usando display: flex.",
+    categoria: "CSS"
+  },
+  {
+    titulo: "Variáveis e tipos em JavaScript",
+    resumo: "O que são variáveis, como declarar com let e const, e os tipos de dados mais comuns.",
+    categoria: "JavaScript"
+  },
+  {
+    titulo: "Formulários acessíveis em HTML",
+    resumo: "Boas práticas para criar formulários fáceis de usar, com labels e atributos corretos.",
+    categoria: "HTML"
+  },
+  {
+    titulo: "Responsividade com Media Queries",
+    resumo: "Como adaptar o layout do seu site para celulares, tablets e telas grandes.",
+    categoria: "CSS"
+  },
+  {
+    titulo: "Manipulando o DOM com JavaScript",
+    resumo: "Como selecionar elementos com querySelector e alterar textos, classes e estilos.",
+    categoria: "JavaScript"
+  }
+];</code></pre>
+      </div>
+      <p>Guardar o conteúdo em dados (em vez de escrever HTML fixo para cada post) é o que vai nos permitir <strong>gerar</strong> e <strong>filtrar</strong> a lista automaticamente nos próximos passos.</p>
+    </section>
+
+    <section class="container">
+      <h2>5. Renderizando os posts na tela com JavaScript</h2>
+      <p>Agora vamos criar uma função chamada <code>renderizarPosts</code>. Ela recebe uma lista de posts, transforma cada um em um pedaço de HTML (usando <code>.map()</code>) e junta tudo em uma única string (com <code>.join("")</code>), que é inserida dentro do <code>#lista-posts</code> usando <code>innerHTML</code>.</p>
+      <div class="code-block">
+        <span class="code-block__label">script.js (parte 2)</span>
+        <pre><code>// Seleciona o container onde os posts vão aparecer
+const listaPostsEl = document.querySelector("#lista-posts");
+
+// Recebe um array de posts e desenha eles na tela
+function renderizarPosts(listaDePosts) {
+  // .map() transforma cada objeto "post" em uma string de HTML (um card)
+  // .join("") junta todas as strings do array em uma única string, sem separador
+  listaPostsEl.innerHTML = listaDePosts
+    .map(function (post) {
+      return `
+        &lt;div class="post-card"&gt;
+          &lt;span class="post-card__categoria"&gt;${post.categoria}&lt;/span&gt;
+          &lt;h2&gt;${post.titulo}&lt;/h2&gt;
+          &lt;p&gt;${post.resumo}&lt;/p&gt;
+        &lt;/div&gt;
+      `;
+    })
+    .join("");
+
+  // Se a busca não encontrar nenhum post, mostramos uma mensagem amigável
+  if (listaDePosts.length === 0) {
+    listaPostsEl.innerHTML = "&lt;p&gt;Nenhum post encontrado.&lt;/p&gt;";
+  }
+}
+
+// Assim que a página carrega, renderizamos todos os posts (sem filtro nenhum)
+renderizarPosts(posts);</code></pre>
+      </div>
+      <p>Nesse ponto, se você abrir o <code>index.html</code> no navegador, já verá os seis posts aparecendo na tela, um dentro de cada card. Falta só a busca — vamos a ela.</p>
+    </section>
+
+    <section class="container">
+      <h2>6. Adicionando busca em tempo real</h2>
+      <p>Para filtrar os posts enquanto a pessoa digita, vamos "escutar" o evento <code>input</code> do campo de busca. A cada letra digitada, filtramos o array <code>posts</code> comparando o texto buscado com o título e a categoria de cada post, e chamamos <code>renderizarPosts</code> de novo com o resultado filtrado.</p>
+      <div class="code-block">
+        <span class="code-block__label">script.js (parte 3)</span>
+        <pre><code>// Seleciona o campo de busca
+const buscaEl = document.querySelector("#busca");
+
+// "input" dispara toda vez que o texto do campo muda (cada tecla digitada)
+buscaEl.addEventListener("input", function () {
+  // .toLowerCase() deixa tudo minúsculo, para a busca não diferenciar
+  // maiúsculas de minúsculas (ex: "css" deve encontrar "CSS")
+  const termo = buscaEl.value.toLowerCase();
+
+  // .filter() cria um novo array só com os posts que "passam no teste"
+  const postsFiltrados = posts.filter(function (post) {
+    const tituloCombina = post.titulo.toLowerCase().includes(termo);
+    const categoriaCombina = post.categoria.toLowerCase().includes(termo);
+
+    // O post aparece se o termo bater com o título OU com a categoria
+    return tituloCombina || categoriaCombina;
+  });
+
+  // Redesenha a lista só com os posts filtrados
+  renderizarPosts(postsFiltrados);
+});</code></pre>
+      </div>
+      <p>Pronto! Com essas três partes do <code>script.js</code> juntas (dados, renderização e busca), seu blog já funciona de ponta a ponta. Teste digitando "css", "html" ou parte de um título no campo de busca.</p>
+      <div class="callout callout--atencao">
+        <p class="callout__title">⚠️ Atenção</p>
+        <p>Um erro muito comum é comparar o texto digitado diretamente com <code>post.titulo.includes(termo)</code>, sem usar <code>.toLowerCase()</code> nos dois lados. Se a pessoa digitar "CSS" em maiúsculas e o título estiver salvo como "Entendendo Flexbox" com a categoria "CSS", a busca ainda funciona — mas se ela digitar "css" em minúsculas, <code>"CSS".includes("css")</code> retorna <code>false</code>, porque a comparação de strings em JavaScript diferencia maiúsculas de minúsculas. Sempre normalize os dois lados da comparação com <code>.toLowerCase()</code> antes de usar <code>.includes()</code>.</p>
+      </div>
+    </section>
+
+    <section class="container">
+      <h2>7. Resultado final, ao vivo</h2>
+      <p>Abaixo está uma versão reduzida do mesmo blog, rodando de verdade nesta própria página, com o mesmo HTML, CSS e JavaScript que você acabou de escrever (só com nomes de <code>id</code> diferentes, para não conflitar com o resto do site). Digite algo no campo de busca — por exemplo, <code>css</code>, <code>javascript</code> ou uma palavra de um título — e veja a lista filtrar em tempo real.</p>
+
+      <div class="demo">
+        <input
+          type="text"
+          id="busca-demo"
+          placeholder="Buscar por título ou categoria..."
+          style="width:100%; padding:0.75rem 1rem; font-size:1rem; border:1px solid var(--color-border); border-radius:8px; margin-bottom:1.25rem; background:var(--color-bg); color:var(--color-text);"
+          aria-label="Buscar posts no blog de demonstração"
+        >
+        <div id="lista-posts-demo" style="display:flex; flex-wrap:wrap; gap:1rem;"></div>
+      </div>
+
+      <p>Esse é o mesmo mini blog que você construiu no passo a passo — a única diferença é que ele usa os ids <code>busca-demo</code> e <code>lista-posts-demo</code> para funcionar de forma isolada dentro da página da aula.</p>
+    </section>
+
+    <section class="container">
+      <h2>8. Próximos passos: como evoluir o projeto</h2>
+      <p>Seu blog já funciona, mas ele é só o começo. Aqui vão algumas ideias para continuar praticando e deixar o projeto ainda mais completo:</p>
+      <ul class="list-plain">
+        <li>Criar uma página individual para cada post, com o texto completo (você vai precisar de mais HTML/CSS/JS por post, ou de parâmetros na URL).</li>
+        <li>Permitir marcar posts como "favoritos" e salvar essa lista no navegador usando <code>localStorage</code>, para que ela não se perca ao recarregar a página.</li>
+        <li>Adicionar um botão de modo escuro próprio para o blog, trocando uma classe no <code>&lt;body&gt;</code> e ajustando as cores no CSS.</li>
+        <li>Adicionar botões de filtro por categoria, além da busca por texto.</li>
+        <li>Ordenar os posts por data, adicionando um campo <code>data</code> em cada objeto e usando <code>.sort()</code>.</li>
+        <li>Adicionar um contador mostrando quantos posts foram encontrados na busca atual.</li>
+      </ul>
+    </section>
+
+    <nav class="lesson-nav container" aria-label="Navegação entre aulas">
+      <a class="lesson-nav__link lesson-nav__link--prev" href="javascript.html">
+        <span class="lesson-nav__label">← Aula anterior</span>
+        <span class="lesson-nav__title">JavaScript</span>
+      </a>
+      <a class="lesson-nav__link lesson-nav__link--next" href="git-github.html">
+        <span class="lesson-nav__label">Próxima aula →</span>
+        <span class="lesson-nav__title">Git e GitHub</span>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__grid">
+      <div>
+        <div class="brand"><span class="brand__mark" aria-hidden="true">&lt;/&gt;</span>codigozero</div>
+        <p>Curso gratuito e de código aberto de desenvolvimento web front-end, feito com HTML, CSS e JavaScript puro para quem está começando do absoluto zero.</p>
+      </div>
+      <div>
+        <h4>Curso</h4>
+        <ul>
+          <li><a href="html.html">HTML</a></li>
+          <li><a href="css.html">CSS</a></li>
+          <li><a href="javascript.html">JavaScript</a></li>
+          <li><a href="exercicios.html">Exercícios</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Recursos</h4>
+        <ul>
+          <li><a href="https://github.com/Frostbr00/codigozero" target="_blank" rel="noopener">Código no GitHub</a></li>
+          <li><a href="github-pages.html">Publicar seu site</a></li>
+          <li><a href="git-github.html">Git e GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container site-footer__bottom">
+      <span>© 2026 codigozero — Licença MIT</span>
+      <span>Feito com HTML, CSS e JavaScript puro</span>
+    </div>
+  </footer>
+
+  <button class="back-to-top" data-back-to-top aria-label="Voltar ao topo">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+
+  <script src="../js/search-data.js"></script>
+  <script src="../js/main.js"></script>
+
+  <script>
+    // ---------------------------------------------------------------
+    // Demonstração ao vivo do mini blog (passo 7 da aula).
+    // Usa ids exclusivos (busca-demo / lista-posts-demo) para não
+    // colidir com nenhum outro script desta página.
+    // ---------------------------------------------------------------
+    (function () {
+      // Dados de exemplo: os mesmos posts usados no passo 4 da aula
+      const postsDemo = [
+        {
+          titulo: "Minha primeira página HTML",
+          resumo: "Como criar o primeiro arquivo .html e entender as tags básicas de estrutura.",
+          categoria: "HTML"
+        },
+        {
+          titulo: "Entendendo Flexbox",
+          resumo: "Um guia simples para organizar elementos lado a lado usando display: flex.",
+          categoria: "CSS"
+        },
+        {
+          titulo: "Variáveis e tipos em JavaScript",
+          resumo: "O que são variáveis, como declarar com let e const, e os tipos de dados mais comuns.",
+          categoria: "JavaScript"
+        },
+        {
+          titulo: "Responsividade com Media Queries",
+          resumo: "Como adaptar o layout do seu site para celulares, tablets e telas grandes.",
+          categoria: "CSS"
+        },
+        {
+          titulo: "Manipulando o DOM com JavaScript",
+          resumo: "Como selecionar elementos com querySelector e alterar textos, classes e estilos.",
+          categoria: "JavaScript"
+        }
+      ];
+
+      const listaPostsDemoEl = document.querySelector("#lista-posts-demo");
+      const buscaDemoEl = document.querySelector("#busca-demo");
+
+      // Estilos inline nos cards gerados, já que este é um trecho de
+      // demonstração isolado (o CSS "de verdade" do projeto foi ensinado
+      // no passo 3, como código a ser colocado no style.css do aluno).
+      function estiloCard() {
+        return "background:var(--color-bg-elevated);border:1px solid var(--color-border);" +
+          "border-radius:10px;padding:1.1rem;flex:1 1 100%;";
+      }
+
+      function renderizarPostsDemo(lista) {
+        if (lista.length === 0) {
+          listaPostsDemoEl.innerHTML = "<p>Nenhum post encontrado.</p>";
+          return;
+        }
+
+        listaPostsDemoEl.innerHTML = lista
+          .map(function (post) {
+            return (
+              '<div class="post-card-demo" style="' + estiloCard() + '">' +
+                '<span style="display:inline-block;background:var(--color-primary-soft);color:var(--color-primary);' +
+                  'font-size:0.72rem;font-weight:bold;text-transform:uppercase;padding:0.2rem 0.6rem;' +
+                  'border-radius:999px;margin-bottom:0.5rem;">' + post.categoria + '</span>' +
+                '<h3 style="margin-top:0.4rem;font-size:1.05rem;">' + post.titulo + '</h3>' +
+                '<p style="font-size:0.92rem;margin-top:0.35rem;">' + post.resumo + '</p>' +
+              '</div>'
+            );
+          })
+          .join("");
+      }
+
+      // Renderiza todos os posts assim que a página carrega
+      renderizarPostsDemo(postsDemo);
+
+      // Filtra em tempo real conforme a pessoa digita
+      buscaDemoEl.addEventListener("input", function () {
+        const termo = buscaDemoEl.value.toLowerCase();
+
+        const filtrados = postsDemo.filter(function (post) {
+          const tituloCombina = post.titulo.toLowerCase().includes(termo);
+          const categoriaCombina = post.categoria.toLowerCase().includes(termo);
+          return tituloCombina || categoriaCombina;
+        });
+
+        renderizarPostsDemo(filtrados);
+      });
+    })();
+  </script>
+</body>
+</html>

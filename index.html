@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>codigozero — Curso gratuito de Desenvolvimento Web Front-end</title>
+  <meta name="description" content="Aprenda HTML, CSS e JavaScript do zero, de graça, em português. Curso completo com 10 aulas, projeto prático e exercícios, sem frameworks.">
+  <meta name="author" content="codigozero">
+  <meta property="og:title" content="codigozero — Curso gratuito de Desenvolvimento Web Front-end">
+  <meta property="og:description" content="Aprenda HTML, CSS e JavaScript do zero, de graça, em português.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="favicon/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-lesson-id="inicio">
+  <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo</a>
+  <div class="reading-progress"><div class="reading-progress__bar" data-reading-progress></div></div>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="index.html">
+        <span class="brand__mark" aria-hidden="true">&lt;/&gt;</span>
+        codigozero
+      </a>
+
+      <button class="icon-btn nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+
+      <nav class="main-nav" id="menu-principal" data-main-nav aria-label="Navegação principal">
+        <ul class="main-nav__list">
+          <li><a class="main-nav__link" href="index.html" aria-current="page">Início</a></li>
+          <li><a class="main-nav__link" href="pages/o-que-e-frontend.html">O que é Front-end</a></li>
+          <li><a class="main-nav__link" href="pages/vscode.html">VS Code</a></li>
+          <li><a class="main-nav__link" href="pages/html.html">HTML</a></li>
+          <li><a class="main-nav__link" href="pages/css.html">CSS</a></li>
+          <li><a class="main-nav__link" href="pages/javascript.html">JavaScript</a></li>
+          <li><a class="main-nav__link" href="pages/projeto-pratico.html">Projeto Prático</a></li>
+          <li><a class="main-nav__link" href="pages/git-github.html">Git e GitHub</a></li>
+          <li><a class="main-nav__link" href="pages/github-pages.html">GitHub Pages</a></li>
+          <li><a class="main-nav__link" href="pages/exercicios.html">Exercícios</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <div class="search-wrap">
+          <button class="icon-btn" data-search-toggle aria-label="Buscar no curso">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          </button>
+          <div class="search-box" data-search-box>
+            <input type="search" data-search-input placeholder="Buscar aulas..." aria-label="Buscar aulas">
+            <div class="search-results" data-search-results></div>
+          </div>
+        </div>
+        <button class="icon-btn" data-theme-toggle aria-pressed="false" aria-label="Alternar modo escuro">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo-principal">
+    <section class="hero container">
+      <div class="hero__grid">
+        <div>
+          <span class="eyebrow">100% gratuito • em português</span>
+          <h1>Aprenda a criar sites do zero com HTML, CSS e JavaScript</h1>
+          <p class="lede">O <strong>codigozero</strong> é um curso completo para quem nunca programou. Sem frameworks, sem enrolação: só o fundamento explicado como se fosse uma aula presencial, no seu próprio ritmo.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="pages/o-que-e-frontend.html">Começar a aula 1</a>
+            <a class="btn btn--ghost" href="https://github.com/Frostbr00/codigozero" target="_blank" rel="noopener">Ver código no GitHub</a>
+          </div>
+        </div>
+        <div class="hero__art" aria-hidden="true">
+          <div class="code-block mt-0">
+            <span class="code-block__label">index.html</span>
+            <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="pt-BR"&gt;
+  &lt;head&gt;
+    &lt;title&gt;Meu primeiro site&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Olá, mundo!&lt;/h1&gt;
+    &lt;p&gt;Estou aprendendo a programar.&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="course-progress">
+        <div class="course-progress__top">
+          <span>Seu progresso no curso</span>
+          <span data-progress-label>0 de 10 aulas concluídas (0%)</span>
+        </div>
+        <div class="course-progress__track">
+          <div class="course-progress__fill" data-progress-fill></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container">
+      <h2>Objetivos do curso</h2>
+      <p class="lede">Ao final das 10 aulas, você vai ser capaz de planejar, construir e publicar seus próprios sites — do primeiro <code>&lt;div&gt;</code> até o site no ar, no seu link do GitHub Pages.</p>
+      <ul class="list-check">
+        <li>Entender como a internet e os navegadores funcionam por trás dos panos.</li>
+        <li>Instalar e configurar o Visual Studio Code como um profissional.</li>
+        <li>Estruturar páginas com HTML semântico e acessível.</li>
+        <li>Estilizar e deixar qualquer layout responsivo com CSS (Flexbox e Grid).</li>
+        <li>Adicionar interatividade real às páginas com JavaScript puro.</li>
+        <li>Construir um projeto prático completo: um blog do zero.</li>
+        <li>Usar Git e GitHub para versionar e publicar seus projetos gratuitamente.</li>
+      </ul>
+    </section>
+
+    <section class="container">
+      <h2>Conteúdo do curso</h2>
+      <p class="lede">10 aulas em sequência. Cada uma pode ser lida em 20 a 40 minutos e traz exemplos práticos comentados.</p>
+      <div class="card-grid">
+        <a class="card" href="index.html">
+          <div class="card__icon" aria-hidden="true">01</div>
+          <h3>Início</h3>
+          <p>Apresentação do curso, objetivos e como usar o material.</p>
+        </a>
+        <a class="card" href="pages/o-que-e-frontend.html">
+          <div class="card__icon" aria-hidden="true">02</div>
+          <h3>O que é Front-end</h3>
+          <p>Front-end, back-end, full stack e como o navegador interpreta um site.</p>
+        </a>
+        <a class="card" href="pages/vscode.html">
+          <div class="card__icon" aria-hidden="true">03</div>
+          <h3>Visual Studio Code</h3>
+          <p>Instalação, configuração, atalhos, extensões e Live Server.</p>
+        </a>
+        <a class="card" href="pages/html.html">
+          <div class="card__icon" aria-hidden="true">04</div>
+          <h3>HTML</h3>
+          <p>Estrutura, tags essenciais, formulários e semântica HTML5.</p>
+        </a>
+        <a class="card" href="pages/css.html">
+          <div class="card__icon" aria-hidden="true">05</div>
+          <h3>CSS</h3>
+          <p>Seletores, Flexbox, Grid, responsividade e animações.</p>
+        </a>
+        <a class="card" href="pages/javascript.html">
+          <div class="card__icon" aria-hidden="true">06</div>
+          <h3>JavaScript</h3>
+          <p>Variáveis, funções, eventos, DOM e manipulação de páginas.</p>
+        </a>
+        <a class="card" href="pages/projeto-pratico.html">
+          <div class="card__icon" aria-hidden="true">07</div>
+          <h3>Projeto Prático</h3>
+          <p>Construção de um blog completo, passo a passo.</p>
+        </a>
+        <a class="card" href="pages/git-github.html">
+          <div class="card__icon" aria-hidden="true">08</div>
+          <h3>Git e GitHub</h3>
+          <p>Versionamento de código, commits, branches e colaboração.</p>
+        </a>
+        <a class="card" href="pages/github-pages.html">
+          <div class="card__icon" aria-hidden="true">09</div>
+          <h3>GitHub Pages</h3>
+          <p>Publique seu site gratuitamente com seu próprio link.</p>
+        </a>
+        <a class="card" href="pages/exercicios.html">
+          <div class="card__icon" aria-hidden="true">10</div>
+          <h3>Exercícios e Desafios</h3>
+          <p>10 exercícios guiados e 10 desafios extras com resolução.</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="container">
+      <h2>Como usar este material</h2>
+      <div class="callout callout--dica">
+        <p class="callout__title">💡 Dica</p>
+        <p>Siga a ordem das aulas no menu do topo. Cada página tem links de "aula anterior" e "próxima aula" no final para você não se perder.</p>
+      </div>
+      <ul class="list-plain">
+        <li>Leia a explicação de cada tópico antes de olhar o código de exemplo.</li>
+        <li>Digite os códigos você mesmo em vez de copiar e colar — isso fixa o aprendizado.</li>
+        <li>Use o Visual Studio Code (aula 3) com a extensão Live Server para ver o resultado em tempo real.</li>
+        <li>Seu progresso é salvo automaticamente no seu navegador conforme você visita as aulas.</li>
+        <li>Termine com a aula de exercícios para praticar tudo o que aprendeu.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__grid">
+      <div>
+        <div class="brand"><span class="brand__mark" aria-hidden="true">&lt;/&gt;</span>codigozero</div>
+        <p>Curso gratuito e de código aberto de desenvolvimento web front-end, feito com HTML, CSS e JavaScript puro para quem está começando do absoluto zero.</p>
+      </div>
+      <div>
+        <h4>Curso</h4>
+        <ul>
+          <li><a href="pages/html.html">HTML</a></li>
+          <li><a href="pages/css.html">CSS</a></li>
+          <li><a href="pages/javascript.html">JavaScript</a></li>
+          <li><a href="pages/exercicios.html">Exercícios</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Recursos</h4>
+        <ul>
+          <li><a href="https://github.com/Frostbr00/codigozero" target="_blank" rel="noopener">Código no GitHub</a></li>
+          <li><a href="pages/github-pages.html">Publicar seu site</a></li>
+          <li><a href="pages/git-github.html">Git e GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container site-footer__bottom">
+      <span>© 2026 codigozero — Licença MIT</span>
+      <span>Feito com HTML, CSS e JavaScript puro</span>
+    </div>
+  </footer>
+
+  <button class="back-to-top" data-back-to-top aria-label="Voltar ao topo">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+
+  <script src="js/search-data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript — codigozero</title>
+  <meta name="description" content="Aprenda JavaScript do zero: variáveis, tipos de dados, condições, loops, funções, arrays, objetos, DOM, eventos e manipulação de HTML e CSS com exemplos comentados.">
+  <link rel="icon" type="image/svg+xml" href="../favicon/favicon.svg">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-lesson-id="javascript">
+  <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo</a>
+  <div class="reading-progress"><div class="reading-progress__bar" data-reading-progress></div></div>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="../index.html">
+        <span class="brand__mark" aria-hidden="true">&lt;/&gt;</span>
+        codigozero
+      </a>
+
+      <button class="icon-btn nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+
+      <nav class="main-nav" id="menu-principal" data-main-nav aria-label="Navegação principal">
+        <ul class="main-nav__list">
+          <li><a class="main-nav__link" href="../index.html">Início</a></li>
+          <li><a class="main-nav__link" href="o-que-e-frontend.html">O que é Front-end</a></li>
+          <li><a class="main-nav__link" href="vscode.html">VS Code</a></li>
+          <li><a class="main-nav__link" href="html.html">HTML</a></li>
+          <li><a class="main-nav__link" href="css.html">CSS</a></li>
+          <li><a class="main-nav__link" href="javascript.html" aria-current="page">JavaScript</a></li>
+          <li><a class="main-nav__link" href="projeto-pratico.html">Projeto Prático</a></li>
+          <li><a class="main-nav__link" href="git-github.html">Git e GitHub</a></li>
+          <li><a class="main-nav__link" href="github-pages.html">GitHub Pages</a></li>
+          <li><a class="main-nav__link" href="exercicios.html">Exercícios</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <div class="search-wrap">
+          <button class="icon-btn" data-search-toggle aria-label="Buscar no curso">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          </button>
+          <div class="search-box" data-search-box>
+            <input type="search" data-search-input placeholder="Buscar aulas..." aria-label="Buscar aulas">
+            <div class="search-results" data-search-results></div>
+          </div>
+        </div>
+        <button class="icon-btn" data-theme-toggle aria-pressed="false" aria-label="Alternar modo escuro">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="breadcrumb container" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="../index.html">Início</a></li>
+      <li aria-current="page">JavaScript</li>
+    </ol>
+  </nav>
+
+  <main id="conteudo-principal">
+    <section class="page-hero container">
+      <span class="eyebrow">Aula 06</span>
+      <h1>JavaScript</h1>
+      <p class="lede">HTML monta a estrutura da página e CSS cuida da aparência, mas nenhum dos dois sabe "reagir" ao que a pessoa usuária faz. É o JavaScript que dá vida ao site: ele adiciona interatividade e comportamento — clica em um botão e algo acontece, digita em um campo e o site responde. Esta é a maior aula do curso, então vá com calma e teste cada exemplo.</p>
+    </section>
+
+    <section class="container">
+      <h2>O que é JavaScript e para que serve</h2>
+      <p><strong>JavaScript</strong> (às vezes abreviado como <strong>JS</strong>) é a linguagem de programação que roda dentro do navegador e permite criar comportamento: responder a cliques, validar formulários, buscar dados, mostrar e esconder elementos, criar jogos, animações e muito mais.</p>
+      <p>Enquanto HTML descreve <em>o quê</em> existe na página e CSS descreve <em>como</em> ela se parece, JavaScript descreve <em>o que acontece</em> — é a única das três linguagens que consegue tomar decisões, repetir tarefas e reagir a eventos em tempo real.</p>
+      <p>Um arquivo JavaScript geralmente termina em <code>.js</code> e é ligado ao HTML com uma tag <code>&lt;script&gt;</code>, normalmente no final do <code>&lt;body&gt;</code> (assim o navegador já leu todo o HTML antes de o JavaScript tentar manipulá-lo):</p>
+      <div class="code-block">
+        <span class="code-block__label">HTML</span>
+        <pre><code>&lt;body&gt;
+  &lt;h1&gt;Minha página&lt;/h1&gt;
+
+  &lt;!-- O navegador lê o HTML inteiro antes de chegar aqui,
+       por isso colocamos o &lt;script&gt; no final do body --&gt;
+  &lt;script src="script.js"&gt;&lt;/script&gt;
+&lt;/body&gt;</code></pre>
+      </div>
+    </section>
+
+    <section class="container">
+      <h2>Variáveis (<code>let</code>) e constantes (<code>const</code>)</h2>
+      <p>Variáveis são "caixinhas" nomeadas que guardam valores na memória para você usar depois. Em JavaScript moderno existem duas formas principais de criar essas caixinhas:</p>
+      <ul class="list-plain">
+        <li><code>let</code> — cria uma variável cujo valor <strong>pode ser reatribuído</strong> depois.</li>
+        <li><code>const</code> — cria uma constante cujo valor <strong>não pode ser reatribuído</strong> depois de definido.</li>
+      </ul>
+      <p>Você também vai ver por aí a palavra <code>var</code> em códigos antigos — ela é a forma <strong>legada</strong> de criar variáveis, de antes de 2015, e tem comportamentos confusos (como não respeitar bem os blocos <code>{ }</code>). Evite <code>var</code> em código novo: prefira sempre <code>let</code> ou <code>const</code>.</p>
+      <div class="code-block">
+        <span class="code-block__label">JAVASCRIPT</span>
+        <pre><code>// "let" pode ser reatribuída depois de criada
+let pontuacao = 0;
+pontuacao = 10; // ok, estamos apenas mudando o valor guardado
+
+// "const" não pode ser reatribuída — isso gera um erro:
+const nomeDoJogo = "Aventura Espacial";
+// nomeDoJogo = "Outro nome"; // ❌ TypeError: Assignment to constant variable.
+
+// "var" é a forma antiga, evite usar em código novo
+var idadeAntiga = 30; // funciona, mas não é recomendado</code></pre>
+      </div>
+      <div class="callout callout--dica">
+        <p class="callout__title">💡 Dica</p>
+        <p>Uma boa prática do mercado é usar <code>const</code> por padrão em toda variável que você criar, e só trocar para <code>let</code> quando você tiver certeza de que vai precisar reatribuir o valor depois (como um contador que aumenta, ou uma pontuação que muda). Isso deixa o código mais previsível, porque quem lê já sabe que aquele valor não vai mudar sozinho.</p>
+      </div>
+    </section>
+
+    <section class="container">
+      <h2>Tipos de dados</h2>
+      <p>Todo valor em JavaScript tem um <strong>tipo</strong>. Os tipos mais usados no dia a dia são:</p>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card__icon" aria-hidden="true">🔤</div>
+          <h3>string</h3>
+          <p>Texto, sempre entre aspas: <code>"olá"</code>, <code>'jogo'</code> ou <code>`crase`</code>.</p>
+        </div>
+        <div class="card">
+          <div class="card__icon" aria-hidden="true">🔢</div>
+          <h3>number</h3>
+          <p>Números, com ou sem casas decimais: <code>10</code>, <code>3.14</code>, <code>-5</code>.</p>
+        </div>
+        <div class="card">
+          <div class="card__icon" aria-hidden="true">✅</div>
+          <h3>boolean</h3>
+          <p>Apenas dois valores possíveis: <code>true</code> (verdadeiro) ou <code>false</code> (falso).</p>
+        </div>
+        <div class="card">
+          <div class="card__icon" aria-hidden="true">❔</div>
+          <h3>undefined</h3>
+          <p>Valor automático de uma variável que foi criada mas ainda não recebeu nada.</p>
+        </div>
+        <div class="card">
+          <div class="card__icon" aria-hidden="true">🚫</div>
+          <h3>null</h3>
+          <p>Um valor "vazio" atribuído de propósito, para indicar "nenhum valor".</p>
+        </div>
+        <div class="card">
+          <div class="card__icon" aria-hidden="true">📦</div>
+          <h3>array</h3>
+          <p>Uma lista ordenada de valores, entre colchetes: <code>[1, 2, 3]</code>.</p>
+        </div>
+        <div class="card">
+          <div class="card__icon" aria-hidden="true">🗂️</div>
+          <h3>object</h3>
+          <p>Um conjunto de pares chave/valor, entre chaves: <code>{ nome: "Ana" }</code>.</p>
+        </div>
+      </div>
+      <div class="code-block">
+        <span class="code-block__label">JAVASCRIPT</span>
+        <pre><code>const nomeJogador = "Ana";       // string — sempre entre aspas
+const vidas = 3;                 // number — sem aspas
+const jogoPausado = false;       // boolean — true ou false
+let recorde;                     // undefined — declarada, mas sem valor ainda
+let convidado = null;            // null — vazio de propósito
+const itens = ["espada", "escudo", "poção"]; // array — lista de valores
+const jogador = { nome: "Ana", nivel: 5 };   // object — dados agrupados
+
+// "typeof" mostra o tipo de um valor — útil para depurar
+console.log(typeof nomeJogador); // "string"
+console.log(typeof vidas);       // "number"
+console.log(typeof recorde);     // "undefined"</code></pre>
+      </div>
+    </section>
+
+    <section class="container">
+      <h2>Operadores</h2>
+      <p>Operadores são símbolos que fazem cálculos, comparações ou combinam condições.</p>
+      <h3>Aritméticos</h3>
+      <div class="code-block">
+        <span class="code-block__label">JAVASCRIPT</span>
+        <pre><code>const soma = 10 + 5;        // 15 — adição
+const subtracao = 10 - 5;   // 5  — subtração
+const multiplicacao = 10 * 5; // 50 — multiplicação
+const divisao = 10 / 5;     // 2  — divisão
+const resto = 10 % 3;       // 1  — resto da divisão (módulo)
+
+let pontos = 0;
+pontos++;        // atalho para pontos = pontos + 1
+pontos += 10;     // atalho para pontos = pontos + 10</code></pre>
+      </div>
+      <h3>Comparação</h3>
+      <p>Para comparar dois valores em JavaScript, use sempre <strong><code>===</code></strong> (triplo igual, "igualdade estrita"), que compara valor <em>e</em> tipo. Evite <code>==</code> (duplo igual), que tenta converter os tipos antes de comparar e pode gerar resultados inesperados.</p>
+      <div class="code-block">
+        <span class="code-block__label">JAVASCRIPT</span>
+        <pre><code>console.log(5 === 5);     // true  — mesmo valor, mesmo tipo
+console.log(5 === "5");   // false — tipos diferentes (number vs string)
+console.log(5 == "5");    // true  — "==" converte o tipo antes, evite isso
+console.log(5 !== 6);     // true  — "diferente de"
+console.log(10 > 5);      // true  — maior que
+console.log(10 <= 10);    // true  — menor ou igual</code></pre>
+      </div>
+      <h3>Lógicos</h3>
+      <div class="code-block">
+        <span class="code-block__label">JAVASCRIPT</span>
+        <pre><code>const temChave = true;
+const portaFechada = true;
+
+// "&&" (E) — só é true se AMBOS os lados forem true
+console.log(temChave && portaFechada); // true
+
+// "||" (OU) — é true se PELO MENOS UM dos lados for true
+const temMoeda = false;
+const temCartao = true;
+console.log(temMoeda || temCartao); // true
+
+// "!" (NÃO) — inverte um valor booleano
+console.log(!portaFechada); // false</code></pre>
+      </div>
+      <div class="callout callout--atencao">
+        <p class="callout__title">⚠️ Atenção</p>
+        <p>O erro mais comum de quem está começando é confundir <code>=</code> com <code>===</code>. Lembre-se: <strong>um sinal de igual (<code>=</code>) atribui</strong> um valor a uma variável, enquanto <strong>três sinais de igual (<code>===</code>) comparam</strong> dois valores. Escrever <code>if (idade = 18)</code> por engano não compara nada — atribui 18 à variável <code>idade</code> e o <code>if</code> quase sempre vira verdadeiro, causando bugs difíceis de encontrar.</p>
+      </div>
+    </section>
+
+    <section class="container">
+      <h2>Condições</h2>
+      <p>Condições permitem que o código tome decisões e execute blocos diferentes dependendo de uma situação.</p>
+      <div class="code-block">
+        <span class="code-block__label">JAVASCRIPT</span>
+        <pre><code>const idade = 16;
+
+if (idade >= 18) {
+  console.log("Pode dirigir");
+} else if (idade >= 16) {
+  // "else if" só é checado se a condição anterior for false
+  console.log("Pode votar, mas ainda não pode dirigir");
+} else {
+  // "else" roda quando nenhuma condição acima foi verdadeira
+  console.log("Ainda não pode votar nem dirigir");
+}
+// Neste caso, o console mostra: "Pode votar, mas ainda não pode dirigir"</code></pre>
+      </div>
+      <p>Para decisões simples de "isso ou aquilo", existe o <strong>operador ternário</strong> — uma versão resumida de um <code>if/else</code> que cabe em uma linha e devolve um valor:</p>
+      <div class="code-block">
+        <span class="code-block__label">JAVASCRIPT</span>
+        <pre><code>const idade = 20;
+
+// sintaxe: condição ? valorSeVerdadeiro : valorSeFalso
+const status = idade >= 18 ? "maior de idade" : "menor de idade";
+console.log(status); // "maior de idade"
+
+// equivalente por extenso, usando if/else:
+let status2;
+if (idade >= 18) {
+  status2 = "maior de idade";
+} else {
+  status2 = "menor de idade";
+}</code></pre>
+      </div>
+    </section>
+
+    <section class="container">
+      <h2>Loops (repetição)</h2>
+      <p>Loops repetem um bloco de código várias vezes, sem precisar copiar e colar o mesmo código manualmente.</p>
+      <h3><code>for</code></h3>
+      <div class="code-block">
+        <span class="code-block__label">JAVASCRIPT</span>
+        <pre><code>// for (início; condição; incremento)
+for (let i = 1; i <= 5; i++) {
+  console.log("Repetição número " + i);
+}
+// imprime: "Repetição número 1" até "Repetição número 5"</code></pre>
+      </div>
+      <h3><code>while</code></h3>
+      <div class="code-block">
+        <span class="code-block__label">JAVASCRIPT</span>
+        <pre><code>let energia = 3;
+
+// "while" repete ENQUANTO a condição for verdadeira
+while (energia > 0) {
+  console.log("Energia restante: " + energia);
+  energia--; // precisa diminuir o valor, senão o loop nunca termina!
+}</code></pre>
+      </div>
+      <h3><code>for...of</code></h3>
+      <div class="code-block">
+        <span class="code-block__label">JAVASCRIPT</span>
+        <pre><code>const frutas = ["maçã", "banana", "uva"];
+
+// "for...of" percorre cada ITEM de um array diretamente,
+// sem precisar controlar um índice numérico manualmente
+for (const fruta of frutas) {
+  console.log(fruta);
+}
+// imprime: "maçã", depois "banana", depois "uva"</code></pre>
+      </div>
+    </section>
+
+    <section class="container">
+      <h2>Funções</h2>
+      <p>Funções são blocos de código reutilizáveis: você define uma vez e pode "chamar" (executar) quantas vezes precisar, opcionalmente enviando dados de entrada (parâmetros) e recebendo um resultado de volta (retorno).</p>
+      <div class="code-block">
+        <span class="code-block__label">JAVASCRIPT</span>
+        <pre><code>// Declaração de função simples, sem parâmetros
+function saudar() {
+  console.log("Olá!");
+}
+saudar(); // chama a função → imprime "Olá!"
+
+// Função com parâmetros (entradas) e "return" (retorno/saída)
+function somar(a, b) {
+  return a + b; // "return" devolve um valor para quem chamou a função
+}
+const resultado = somar(2, 3);
+console.log(resultado); // 5
+
+// Arrow function — uma forma mais curta de escrever funções,
+// muito usada em JavaScript moderno
+const somarArrow = (a, b) => {
+  return a + b;
+};
+
+// Se a função só tem uma linha de retorno, dá pra encurtar ainda mais:
+const somarCurta = (a, b) => a + b;
+console.log(somarCurta(4, 5)); // 9</code></pre>
+      </div>
+    </section>
+
+    <section class="container">
+      <h2>Arrays</h2>
+      <p>Um <strong>array</strong> guarda uma lista ordenada de valores. Cada item tem uma posição (índice), começando em <code>0</code>.</p>
+      <div class="code-block">
+        <span class="code-block__label">JAVASCRIPT</span>
+        <pre><code>// Criando um array
+const inventario = ["espada", "escudo", "poção"];
+
+// Acessando itens pelo índice (a contagem começa em 0!)
+console.log(inventario[0]); // "espada" — primeiro item
+console.log(inventario[2]); // "poção"  — terceiro item
+console.log(inventario.length); // 3 — quantidade de itens
+
+// "push" adiciona um item ao FINAL do array
+inventario.push("mapa");
+console.log(inventario); // ["espada", "escudo", "poção", "mapa"]
+
+// "map" cria um NOVO array transformando cada item
+const precos = [10, 20, 30];
+const precosComDesconto = precos.map(function (preco) {
+  return preco * 0.9; // aplica 10% de desconto em cada preço
+});
+console.log(precosComDesconto); // [9, 18, 27]
+
+// "filter" cria um NOVO array só com os itens que passam num teste
+const idades = [12, 18, 25, 15, 30];
+const maioresDeIdade = idades.filter(function (idade) {
+  return idade >= 18; // mantém só quem tem 18 anos ou mais
+});
+console.log(maioresDeIdade); // [18, 25, 30]</code></pre>
+      </div>
+    </section>
+
+    <section class="container">
+      <h2>Objetos</h2>
+      <p>Um <strong>objeto</strong> agrupa dados relacionados em pares de <em>chave: valor</em> — útil para representar "uma coisa" com várias características, como um jogador, um produto ou um usuário.</p>
+      <div class="code-block">
+        <span class="code-block__label">JAVASCRIPT</span>
+        <pre><code>// Criando um objeto
+const jogador = {
+  nome: "Ana",
+  nivel: 5,
+  vidas: 3,
+  itens: ["espada", "escudo"]
+};
+
+// Acessando propriedades com PONTO (a forma mais comum)
+console.log(jogador.nome);  // "Ana"
+console.log(jogador.nivel); // 5
+
+// Acessando propriedades com COLCHETES
+// (obrigatório quando o nome da propriedade é uma variável
+// ou contém espaços/caracteres especiais)
+const propriedade = "vidas";
+console.log(jogador[propriedade]); // 3 — usa o valor da variável como chave
+
+// Alterando e adicionando propriedades
+jogador.nivel = 6;          // atualiza um valor existente
+jogador.classe = "Mago";    // adiciona uma propriedade nova
+console.log(jogador);</code></pre>
+      </div>
+    </section>
+
+    <section class="container">
+      <h2>Eventos e o DOM</h2>
+      <p>Na aula sobre HTML e Front-end você viu que o navegador transforma o HTML em uma estrutura em árvore chamada <strong>DOM</strong> (Document Object Model). O DOM representa cada tag do HTML como um "objeto" que o JavaScript consegue ler e modificar.</p>
+      <p>Um <strong>evento</strong> é algo que acontece na página e que o JavaScript pode "escutar": um clique, o mouse passando por cima de um elemento, uma tecla pressionada, um formulário sendo enviado. A partir de agora, vamos usar o DOM e os eventos juntos para criar interatividade de verdade — e você vai poder testar cada exemplo ao vivo, direto nesta página.</p>
+    </section>
+
+    <section class="container">
+      <h2><code>querySelector</code> e <code>querySelectorAll</code></h2>
+      <p><code>document.querySelector("seletor")</code> busca no DOM o <strong>primeiro elemento</strong> que combina com um seletor CSS (o mesmo tipo de seletor que você aprendeu na aula de CSS: tag, <code>.classe</code> ou <code>#id</code>) e devolve esse elemento para você manipular.</p>
+      <p><code>document.querySelectorAll("seletor")</code> faz a mesma busca, mas devolve <strong>todos</strong> os elementos que combinam, em uma lista que você pode percorrer com <code>for...of</code> ou <code>forEach</code>.</p>
+      <div class="code-block">
+        <span class="code-block__label">JAVASCRIPT</span>
+        <pre><code>// Busca o primeiro elemento com a classe "titulo"
+const titulo = document.querySelector(".titulo");
+
+// Busca TODOS os parágrafos da página
+const paragrafos = document.querySelectorAll("p");
+
+// Percorrendo todos os resultados de querySelectorAll
+paragrafos.forEach(function (paragrafo) {
+  console.log(paragrafo.textContent);
+});</code></pre>
+      </div>
+
+      <p>Veja um exemplo ao vivo: o botão abaixo usa <code>querySelector</code> para encontrar o parágrafo da demonstração e trocar o texto dele.</p>
+      <div class="demo">
+        <p id="demo-query-paragrafo">Este é o texto original do parágrafo.</p>
+        <button class="btn btn--primary" id="demo-query-btn" type="button">Trocar texto com querySelector</button>
+      </div>
+      <div class="code-block">
+        <span class="code-block__label">JAVASCRIPT</span>
+        <pre><code>// Guarda uma referência ao botão e ao parágrafo da demonstração
+const botao = document.getElementById("demo-query-btn");
+const paragrafo = document.getElementById("demo-query-paragrafo");
+
+// Quando o botão for clicado, troca o conteúdo do parágrafo
+botao.addEventListener("click", function () {
+  paragrafo.textContent = "O texto mudou! O querySelector encontrou este elemento.";
+});</code></pre>
+      </div>
+
+      <div class="callout callout--atencao">
+        <p class="callout__title">⚠️ Atenção</p>
+        <p>Se o seletor não encontrar nada, <code>querySelector</code> não gera um erro — ele devolve <code>null</code>. Se você tentar usar <code>.textContent</code> ou <code>.addEventListener</code> em cima de <code>null</code>, o código quebra com um erro do tipo "Cannot read properties of null". Por isso, sempre confira se o elemento existe (ou confirme que o <code>id</code>/classe está escrito exatamente igual ao do HTML) antes de manipulá-lo.</p>
+      </div>
+    </section>
+
+    <section class="container">
+      <h2><code>addEventListener</code></h2>
+      <p><code>addEventListener("evento", função)</code> é o padrão usado para "escutar" eventos em um elemento do DOM. Você diz qual evento quer observar (como <code>"click"</code> ou <code>"mouseover"</code>) e passa uma função que deve rodar toda vez que esse evento acontecer.</p>
+      <ul class="list-plain">
+        <li><code>"click"</code> — dispara quando o elemento é clicado.</li>
+        <li><code>"mouseover"</code> — dispara quando o mouse passa por cima do elemento.</li>
+      </ul>
+      <div class="code-block">
+        <span class="code-block__label">JAVASCRIPT</span>
+        <pre><code>const botao = document.querySelector(".meu-botao");
+
+// evento de clique
+botao.addEventListener("click", function () {
+  console.log("O botão foi clicado!");
+});
+
+// evento de passar o mouse por cima
+botao.addEventListener("mouseover", function () {
+  console.log("O mouse passou por cima do botão!");
+});</code></pre>
+      </div>
+
+      <p>Teste os dois eventos na caixa abaixo: passe o mouse por cima e depois clique nela.</p>
+      <div class="demo">
+        <div class="card" id="demo-evento-caixa" style="cursor:pointer;">
+          <h3>Passe o mouse aqui e depois clique</h3>
+          <p id="demo-evento-texto">Nenhum evento disparado ainda.</p>
+        </div>
+      </div>
+      <div class="code-block">
+        <span class="code-block__label">JAVASCRIPT</span>
+        <pre><code>const caixa = document.getElementById("demo-evento-caixa");
+const texto = document.getElementById("demo-evento-texto");
+let cliques = 0;
+
+// "mouseover" muda o texto quando o mouse entra na caixa
+caixa.addEventListener("mouseover", function () {
+  texto.textContent = "O mouse passou por cima da caixa!";
+});
+
+// "click" conta quantas vezes a caixa foi clicada
+caixa.addEventListener("click", function () {
+  cliques++;
+  texto.textContent = "Caixa clicada " + cliques + " vez(es)!";
+});</code></pre>
+      </div>
+    </section>
+
+    <section class="container">
+      <h2>Manipulação do HTML</h2>
+      <p>Com o elemento em mãos (depois de um <code>querySelector</code>, por exemplo), o JavaScript pode ler e alterar o conteúdo dele:</p>
+      <ul class="list-plain">
+        <li><code>.textContent</code> — lê ou define o <strong>texto puro</strong> de um elemento (mais seguro, não interpreta HTML).</li>
+        <li><code>.innerHTML</code> — lê ou define o conteúdo como <strong>HTML</strong>, permitindo criar tags novas dentro do elemento.</li>
+        <li><code>.appendChild()</code> / <code>.append()</code> — adicionam um novo elemento (criado com <code>document.createElement</code>) dentro de outro, sem apagar o que já existia.</li>
+      </ul>
+      <div class="code-block">
+        <span class="code-block__label">JAVASCRIPT</span>
+        <pre><code>const caixa = document.querySelector(".caixa");
+
+// .textContent troca o texto puro (não interpreta tags)
+caixa.textContent = "Texto simples";
+
+// .innerHTML troca o conteúdo interpretando HTML
+caixa.innerHTML = "Texto com <strong>negrito</strong>";
+
+// Criando um elemento novo do zero e adicionando na página
+const novoItem = document.createElement("li"); // cria uma tag <li>
+novoItem.textContent = "Item criado pelo JavaScript";
+
+const lista = document.querySelector("ul");
+lista.appendChild(novoItem); // adiciona o <li> dentro do <ul>, sem apagar os outros</code></pre>
+      </div>
+
+      <p>Veja na prática: cada clique no botão abaixo cria um novo item de lista e o adiciona à lista, usando <code>createElement</code> e <code>append</code>.</p>
+      <div class="demo">
+        <ul class="list-check" id="demo-html-lista">
+          <li>Item inicial da lista</li>
+        </ul>
+        <button class="btn btn--primary" id="demo-html-btn" type="button">Adicionar item à lista</button>
+      </div>
+      <div class="code-block">
+        <span class="code-block__label">JAVASCRIPT</span>
+        <pre><code>const botaoAdicionar = document.getElementById("demo-html-btn");
+const lista = document.getElementById("demo-html-lista");
+let contador = 1;
+
+botaoAdicionar.addEventListener("click", function () {
+  contador++;
+
+  // cria um elemento <li> novo, do zero
+  const novoItem = document.createElement("li");
+  novoItem.textContent = "Item número " + contador;
+
+  // adiciona o novo <li> dentro do <ul>, mantendo os anteriores
+  lista.append(novoItem);
+});</code></pre>
+      </div>
+    </section>
+
+    <section class="container">
+      <h2>Manipulação do CSS via JavaScript</h2>
+      <p>O JavaScript também pode mudar a aparência de um elemento, de duas formas principais:</p>
+      <ul class="list-plain">
+        <li><code>.style.propriedade</code> — aplica uma regra de CSS diretamente no elemento (estilo inline). Ótimo para mudanças pontuais e calculadas em tempo real.</li>
+        <li><code>.classList.add() / .remove() / .toggle()</code> — adiciona, remove ou "liga/desliga" uma classe CSS inteira no elemento. É a forma preferida quando você já tem estilos prontos no CSS, porque mantém a lógica de aparência dentro do arquivo <code>.css</code>.</li>
+      </ul>
+      <div class="code-block">
+        <span class="code-block__label">JAVASCRIPT</span>
+        <pre><code>const caixa = document.querySelector(".caixa");
+
+// .style muda UMA propriedade CSS diretamente
+caixa.style.backgroundColor = "royalblue";
+caixa.style.color = "white";
+
+// .classList.add() adiciona uma classe já existente no CSS
+caixa.classList.add("destaque");
+
+// .classList.remove() remove uma classe
+caixa.classList.remove("destaque");
+
+// .classList.toggle() alterna: adiciona se não tiver, remove se já tiver
+caixa.classList.toggle("destaque");</code></pre>
+      </div>
+
+      <p>Clique no botão para alternar (toggle) uma classe que muda a cor de fundo da caixa abaixo:</p>
+      <div class="demo">
+        <div class="card" id="demo-css-caixa">
+          <h3>Caixa de demonstração</h3>
+          <p>Clique no botão para alternar minha cor de fundo.</p>
+        </div>
+        <button class="btn btn--primary" id="demo-css-btn" type="button" style="margin-top:1rem;">Alternar cor com classList.toggle</button>
+      </div>
+      <div class="code-block">
+        <span class="code-block__label">JAVASCRIPT</span>
+        <pre><code>const caixaCss = document.getElementById("demo-css-caixa");
+const botaoCss = document.getElementById("demo-css-btn");
+
+botaoCss.addEventListener("click", function () {
+  // toggle() adiciona a classe se ela não existir,
+  // e remove se ela já existir — perfeito para "ligar/desligar" um estilo
+  caixaCss.classList.toggle("demo-css-ativa");
+});</code></pre>
+      </div>
+      <p class="sub">A classe <code>demo-css-ativa</code> usada nesta demonstração é aplicada via JavaScript (<code>.style</code>) diretamente no elemento, para não depender de nenhuma classe nova no arquivo <code>style.css</code> do curso.</p>
+    </section>
+
+    <nav class="lesson-nav container" aria-label="Navegação entre aulas">
+      <a class="lesson-nav__link lesson-nav__link--prev" href="css.html">
+        <span class="lesson-nav__label">← Aula anterior</span>
+        <span class="lesson-nav__title">CSS</span>
+      </a>
+      <a class="lesson-nav__link lesson-nav__link--next" href="projeto-pratico.html">
+        <span class="lesson-nav__label">Próxima aula →</span>
+        <span class="lesson-nav__title">Projeto Prático</span>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__grid">
+      <div>
+        <div class="brand"><span class="brand__mark" aria-hidden="true">&lt;/&gt;</span>codigozero</div>
+        <p>Curso gratuito e de código aberto de desenvolvimento web front-end, feito com HTML, CSS e JavaScript puro para quem está começando do absoluto zero.</p>
+      </div>
+      <div>
+        <h4>Curso</h4>
+        <ul>
+          <li><a href="html.html">HTML</a></li>
+          <li><a href="css.html">CSS</a></li>
+          <li><a href="javascript.html">JavaScript</a></li>
+          <li><a href="exercicios.html">Exercícios</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Recursos</h4>
+        <ul>
+          <li><a href="https://github.com/Frostbr00/codigozero" target="_blank" rel="noopener">Código no GitHub</a></li>
+          <li><a href="github-pages.html">Publicar seu site</a></li>
+          <li><a href="git-github.html">Git e GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container site-footer__bottom">
+      <span>© 2026 codigozero — Licença MIT</span>
+      <span>Feito com HTML, CSS e JavaScript puro</span>
+    </div>
+  </footer>
+
+  <button class="back-to-top" data-back-to-top aria-label="Voltar ao topo">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+
+  <script src="../js/search-data.js"></script>
+  <script src="../js/main.js"></script>
+
+  <script>
+    // -----------------------------------------------------------------
+    // Demonstração 1: querySelector — trocar o texto de um parágrafo
+    // -----------------------------------------------------------------
+    (function () {
+      var botao = document.getElementById("demo-query-btn");
+      var paragrafo = document.getElementById("demo-query-paragrafo");
+      if (!botao || !paragrafo) return;
+
+      botao.addEventListener("click", function () {
+        paragrafo.textContent = "O texto mudou! O querySelector encontrou este elemento.";
+      });
+    })();
+  </script>
+
+  <script>
+    // -----------------------------------------------------------------
+    // Demonstração 2: addEventListener — eventos de "mouseover" e "click"
+    // -----------------------------------------------------------------
+    (function () {
+      var caixa = document.getElementById("demo-evento-caixa");
+      var texto = document.getElementById("demo-evento-texto");
+      if (!caixa || !texto) return;
+
+      var cliques = 0;
+
+      caixa.addEventListener("mouseover", function () {
+        texto.textContent = "O mouse passou por cima da caixa!";
+      });
+
+      caixa.addEventListener("click", function () {
+        cliques++;
+        texto.textContent = "Caixa clicada " + cliques + " vez(es)!";
+      });
+    })();
+  </script>
+
+  <script>
+    // -----------------------------------------------------------------
+    // Demonstração 3: manipulação do HTML — adicionar itens a uma lista
+    // -----------------------------------------------------------------
+    (function () {
+      var botaoAdicionar = document.getElementById("demo-html-btn");
+      var lista = document.getElementById("demo-html-lista");
+      if (!botaoAdicionar || !lista) return;
+
+      var contador = 1;
+
+      botaoAdicionar.addEventListener("click", function () {
+        contador++;
+
+        // cria um novo elemento <li> do zero
+        var novoItem = document.createElement("li");
+        novoItem.textContent = "Item número " + contador;
+
+        // adiciona o novo item ao final da lista, mantendo os anteriores
+        lista.append(novoItem);
+      });
+    })();
+  </script>
+
+  <script>
+    // -----------------------------------------------------------------
+    // Demonstração 4: manipulação do CSS — alternar cor de fundo com classList.toggle
+    // -----------------------------------------------------------------
+    (function () {
+      var caixaCss = document.getElementById("demo-css-caixa");
+      var botaoCss = document.getElementById("demo-css-btn");
+      if (!caixaCss || !botaoCss) return;
+
+      botaoCss.addEventListener("click", function () {
+        var estaAtiva = caixaCss.classList.toggle("demo-css-ativa");
+
+        // Como esta demo não usa uma classe nova no style.css do curso,
+        // aplicamos a mudança visual direto via .style, controlada
+        // pelo mesmo toggle (estaAtiva alterna entre true e false)
+        if (estaAtiva) {
+          caixaCss.style.background = "var(--color-primary)";
+          caixaCss.style.color = "#fff";
+        } else {
+          caixaCss.style.background = "";
+          caixaCss.style.color = "";
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Git e GitHub — codigozero</title>
+  <meta name="description" content="Aprenda o que é Git e GitHub, como instalar e configurar o Git, criar repositórios, fazer commits, push, pull, branches e merges do zero.">
+  <link rel="icon" type="image/svg+xml" href="../favicon/favicon.svg">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-lesson-id="git">
+  <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo</a>
+  <div class="reading-progress"><div class="reading-progress__bar" data-reading-progress></div></div>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="../index.html">
+        <span class="brand__mark" aria-hidden="true">&lt;/&gt;</span>
+        codigozero
+      </a>
+
+      <button class="icon-btn nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+
+      <nav class="main-nav" id="menu-principal" data-main-nav aria-label="Navegação principal">
+        <ul class="main-nav__list">
+          <li><a class="main-nav__link" href="../index.html">Início</a></li>
+          <li><a class="main-nav__link" href="o-que-e-frontend.html">O que é Front-end</a></li>
+          <li><a class="main-nav__link" href="vscode.html">VS Code</a></li>
+          <li><a class="main-nav__link" href="html.html">HTML</a></li>
+          <li><a class="main-nav__link" href="css.html">CSS</a></li>
+          <li><a class="main-nav__link" href="javascript.html">JavaScript</a></li>
+          <li><a class="main-nav__link" href="projeto-pratico.html">Projeto Prático</a></li>
+          <li><a class="main-nav__link" href="git-github.html" aria-current="page">Git e GitHub</a></li>
+          <li><a class="main-nav__link" href="github-pages.html">GitHub Pages</a></li>
+          <li><a class="main-nav__link" href="exercicios.html">Exercícios</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <div class="search-wrap">
+          <button class="icon-btn" data-search-toggle aria-label="Buscar no curso">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          </button>
+          <div class="search-box" data-search-box>
+            <input type="search" data-search-input placeholder="Buscar aulas..." aria-label="Buscar aulas">
+            <div class="search-results" data-search-results></div>
+          </div>
+        </div>
+        <button class="icon-btn" data-theme-toggle aria-pressed="false" aria-label="Alternar modo escuro">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="breadcrumb container" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="../index.html">Início</a></li>
+      <li aria-current="page">Git e GitHub</li>
+    </ol>
+  </nav>
+
+  <main id="conteudo-principal">
+    <section class="page-hero container">
+      <span class="eyebrow">Aula 08</span>
+      <h1>Git e GitHub</h1>
+      <p class="lede">O Git guarda o histórico de tudo o que você muda no seu código, e o GitHub hospeda esse histórico na nuvem para você acessar de qualquer lugar e mostrar seu trabalho para o mundo. Nesta aula você vai aprender os dois, do zero, para deixar tudo pronto e publicar seu site na próxima aula.</p>
+    </section>
+
+    <section class="container">
+      <h2>O que é um terminal</h2>
+      <p>Antes de falar de Git, vale explicar uma ferramenta que você vai usar bastante: o <strong>terminal</strong> (também chamado de linha de comando ou prompt de comando). É uma janela onde você digita comandos de texto em vez de clicar em botões, e o computador executa exatamente o que você pediu.</p>
+      <p>No Windows ele se chama <strong>Prompt de Comando</strong> ou <strong>PowerShell</strong>; no VS Code, você pode abrir um terminal integrado direto dentro do editor, pelo menu <strong>Terminal → Novo Terminal</strong>. É nele que vamos digitar todos os comandos desta aula.</p>
+      <div class="callout callout--dica">
+        <p class="callout__title">💡 Dica</p>
+        <p>Não existe mágica: cada comando de terminal é só uma instrução curta, em inglês, que o computador entende. Com a prática, eles viram parte natural do seu dia a dia como desenvolvedor.</p>
+      </div>
+    </section>
+
+    <section class="container">
+      <h2>O que é Git</h2>
+      <p><strong>Git</strong> é um sistema de controle de versão: um programa que guarda o histórico de todas as alterações feitas em um projeto ao longo do tempo. Pense em como o Word ou o Google Docs guardam um "histórico de versões" de um documento, permitindo voltar a uma versão anterior se algo der errado — o Git faz isso, só que muito mais poderoso, para pastas inteiras de código.</p>
+      <p>Com o Git você pode:</p>
+      <ul class="list-check">
+        <li>Salvar "fotografias" (chamadas de <em>commits</em>) do seu código em pontos específicos no tempo.</li>
+        <li>Voltar a uma versão anterior se você quebrar alguma coisa.</li>
+        <li>Ver exatamente o que mudou entre uma versão e outra.</li>
+        <li>Trabalhar em equipe sem que uma pessoa sobrescreva o trabalho da outra.</li>
+      </ul>
+      <p>O Git roda localmente, no seu próprio computador — ele não depende de internet para funcionar no dia a dia.</p>
+    </section>
+
+    <section class="container">
+      <h2>O que é GitHub</h2>
+      <p><strong>GitHub</strong> é um site que hospeda, na nuvem, repositórios Git. É fácil confundir os dois nomes, mas a diferença é simples:</p>
+      <table>
+        <thead>
+          <tr><th>Git</th><th>GitHub</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Programa instalado no seu computador.</td><td>Site que guarda uma cópia do seu repositório na internet.</td></tr>
+          <tr><td>Guarda o histórico de versões localmente.</td><td>Permite acessar e compartilhar esse histórico de qualquer lugar.</td></tr>
+          <tr><td>Funciona sem internet.</td><td>Precisa de internet para enviar e receber alterações.</td></tr>
+        </tbody>
+      </table>
+      <p>Ou seja: o Git é a ferramenta que controla as versões; o GitHub é onde você guarda uma cópia dessas versões na nuvem, podendo mostrar seus projetos publicamente, colaborar com outras pessoas e — como veremos na próxima aula — publicar seu site de graça.</p>
+    </section>
+
+    <section class="container">
+      <h2>Criando uma conta no GitHub</h2>
+      <p>Para usar o GitHub, você precisa de uma conta gratuita. O passo a passo é rápido:</p>
+      <ol class="list-plain">
+        <li>Acesse <strong>github.com</strong> no navegador.</li>
+        <li>Clique em <strong>Sign up</strong> (cadastrar-se).</li>
+        <li>Informe um e-mail válido e crie uma senha.</li>
+        <li>Escolha um nome de usuário — ele vai aparecer na URL do seu perfil (por exemplo, github.com/seu-usuario), então escolha algo profissional e fácil de lembrar.</li>
+        <li>Confirme seu e-mail seguindo o link enviado pelo GitHub.</li>
+      </ol>
+      <div class="callout callout--dica">
+        <p class="callout__title">💡 Dica</p>
+        <p>Escolha um nome de usuário que você usaria em um currículo. Recrutadores e outros desenvolvedores costumam visitar seu perfil do GitHub como um portfólio.</p>
+      </div>
+    </section>
+
+    <section class="container">
+      <h2>Instalando e configurando o Git</h2>
+      <p>Com a conta criada, o próximo passo é instalar o Git no seu computador. Baixe o instalador em <strong>git-scm.com</strong>, escolha a versão para Windows e siga a instalação com as opções padrão (pode clicar em "Next" em todas as telas).</p>
+      <p>Depois de instalar, abra o terminal e confirme que deu certo:</p>
+      <div class="code-block">
+        <span class="code-block__label">Terminal</span>
+        <pre><code># Verifica se o Git foi instalado e mostra a versão
+git --version</code></pre>
+      </div>
+      <p>Se aparecer algo como <code>git version 2.44.0</code>, está tudo certo. Agora, configure sua identidade — o Git usa esse nome e e-mail para marcar quem fez cada commit:</p>
+      <div class="code-block">
+        <span class="code-block__label">Terminal</span>
+        <pre><code># Define o nome que vai aparecer nos seus commits
+git config --global user.name "Seu Nome"
+
+# Define o e-mail associado aos seus commits
+# (use o mesmo e-mail da sua conta no GitHub)
+git config --global user.email "seuemail@exemplo.com"</code></pre>
+      </div>
+      <p>O parâmetro <code>--global</code> significa que essa configuração vale para todos os repositórios do seu computador, e você só precisa fazer isso uma vez.</p>
+    </section>
+
+    <section class="container">
+      <h2>Criando um repositório</h2>
+      <p>Um <strong>repositório</strong> (ou "repo") é a pasta do seu projeto controlada pelo Git. Você pode criar um de duas formas, e o normal é usar as duas juntas: criar vazio no GitHub e conectar com a pasta local do seu computador.</p>
+      <p><strong>Pelo site do GitHub:</strong> clique no botão <strong>New</strong> (ou "New repository"), dê um nome ao projeto, escolha se ele será público ou privado, e clique em <strong>Create repository</strong>. Isso cria um repositório vazio na nuvem, ainda sem nenhum arquivo.</p>
+      <p><strong>No seu computador:</strong> dentro da pasta do seu projeto, rode o comando abaixo para transformar essa pasta em um repositório Git local:</p>
+      <div class="code-block">
+        <span class="code-block__label">Terminal</span>
+        <pre><code># Transforma a pasta atual em um repositório Git
+git init</code></pre>
+      </div>
+      <p>Isso cria uma pasta oculta chamada <code>.git</code>, onde o Git guarda todo o histórico do projeto. Você não precisa mexer nela diretamente.</p>
+    </section>
+
+    <section class="container">
+      <h2>Commit</h2>
+      <p>Um <strong>commit</strong> é a "fotografia" de que falamos antes: um ponto salvo no histórico do seu projeto, com uma mensagem descrevendo o que mudou. Para criar um commit, existem dois passos:</p>
+      <div class="code-block">
+        <span class="code-block__label">Terminal</span>
+        <pre><code># 1. Adiciona os arquivos modificados à "área de preparação" (staging)
+#    o ponto (.) significa "todos os arquivos da pasta atual"
+git add .
+
+# 2. Cria o commit com uma mensagem explicando o que foi feito
+git commit -m "Adiciona página inicial do site"</code></pre>
+      </div>
+      <p>O <code>git add</code> avisa ao Git quais arquivos você quer incluir no próximo commit; o <code>git commit</code> de fato salva essa versão no histórico. Boas mensagens de commit são curtas, no imperativo e explicam o "o quê" foi feito — por exemplo: <code>"Corrige alinhamento do menu"</code> em vez de <code>"mudanças"</code> ou <code>"ajustes"</code>.</p>
+    </section>
+
+    <section class="container">
+      <h2>Push e Pull</h2>
+      <p>Depois de fazer commits localmente, você precisa enviá-los para o GitHub. Primeiro, conecte seu repositório local ao repositório que você criou no site:</p>
+      <div class="code-block">
+        <span class="code-block__label">Terminal</span>
+        <pre><code># Conecta o repositório local ao repositório remoto do GitHub
+# "origin" é só um apelido para essa URL remota
+git remote add origin https://github.com/seu-usuario/seu-repositorio.git
+
+# Envia seus commits para o GitHub, na branch "main"
+git push -u origin main
+
+# Baixa alterações novas que estejam no GitHub e não no seu computador
+git pull</code></pre>
+      </div>
+      <p><strong>origin</strong> é o apelido padrão dado ao endereço do repositório remoto (você poderia chamar de outro nome, mas "origin" é a convenção). <strong>main</strong> é o nome da branch (ramo) principal do projeto, onde normalmente fica a versão "oficial" do código.</p>
+      <p>Use <code>git push</code> para enviar seus commits para o GitHub, e <code>git pull</code> para trazer para o seu computador commits que outra pessoa (ou você mesmo, em outro computador) enviou para lá.</p>
+    </section>
+
+    <section class="container">
+      <h2>Branch</h2>
+      <p>Uma <strong>branch</strong> (ramo) é uma linha paralela de desenvolvimento, separada da branch principal. Ela permite testar uma ideia nova ou construir uma funcionalidade sem bagunçar o código que já está funcionando.</p>
+      <div class="code-block">
+        <span class="code-block__label">Terminal</span>
+        <pre><code># Lista todas as branches do repositório
+git branch
+
+# Cria uma nova branch chamada "nova-funcionalidade" e já muda para ela
+git checkout -b nova-funcionalidade</code></pre>
+      </div>
+      <p>Usar branches é útil porque isola o trabalho: se algo der errado na branch nova, a <code>main</code> continua intacta. Depois que a funcionalidade estiver pronta e testada, você une o trabalho de volta à branch principal com um merge.</p>
+    </section>
+
+    <section class="container">
+      <h2>Merge</h2>
+      <p><strong>Merge</strong> (mesclar) é o processo de juntar as alterações de uma branch em outra. Depois de terminar o trabalho em <code>nova-funcionalidade</code>, por exemplo, você volta para a <code>main</code> e mescla as mudanças:</p>
+      <div class="code-block">
+        <span class="code-block__label">Terminal</span>
+        <pre><code># Volta para a branch principal
+git checkout main
+
+# Mescla as alterações da branch "nova-funcionalidade" na "main"
+git merge nova-funcionalidade</code></pre>
+      </div>
+      <p>Na maioria das vezes o Git consegue unir os arquivos automaticamente. Mas se as duas branches alteraram a mesma linha de um mesmo arquivo de formas diferentes, acontece um <strong>conflito de merge</strong>: o Git para e pede que você escolha manualmente qual versão da linha deve ficar. Não se assuste — é normal, e o próprio Git marca no arquivo exatamente onde está o conflito para você resolver.</p>
+    </section>
+
+    <section class="container">
+      <h2>Publicando um projeto do zero</h2>
+      <p>Juntando tudo o que vimos, aqui está a sequência completa de comandos para pegar uma pasta de projeto no seu computador e publicá-la no GitHub pela primeira vez:</p>
+      <div class="code-block">
+        <span class="code-block__label">Terminal</span>
+        <pre><code># 1. Dentro da pasta do projeto, inicializa o repositório Git
+git init
+
+# 2. Adiciona todos os arquivos do projeto à área de preparação
+git add .
+
+# 3. Cria o primeiro commit, salvando esse estado no histórico
+git commit -m "primeiro commit"
+
+# 4. Renomeia a branch principal para "main"
+#    (garante o mesmo nome de branch usado pelo GitHub)
+git branch -M main
+
+# 5. Conecta o repositório local ao repositório vazio criado no GitHub
+git remote add origin https://github.com/usuario/repositorio.git
+
+# 6. Envia o histórico local para o GitHub, na branch "main"
+git push -u origin main</code></pre>
+      </div>
+      <p>Depois de rodar esse último comando, atualize a página do repositório no GitHub — seus arquivos vão aparecer lá, prontos para serem vistos por qualquer pessoa (ou, na próxima aula, publicados como um site de verdade).</p>
+      <div class="callout callout--dica">
+        <p class="callout__title">💡 Dica</p>
+        <p>Faça commits com frequência e com mensagens claras, mesmo em mudanças pequenas. É muito mais fácil entender (e desfazer, se precisar) um histórico com vários commits pequenos e bem descritos do que um único commit gigante chamado "mudanças".</p>
+      </div>
+      <div class="callout callout--atencao">
+        <p class="callout__title">⚠️ Atenção</p>
+        <p>Um erro comum de quem está começando é rodar <code>git commit</code> sem antes rodar <code>git add</code> — nesse caso o Git avisa que não há nada para commitar, porque nenhum arquivo foi preparado. Outro cuidado importante: nunca faça commit de senhas, chaves de API ou outros dados sensíveis. Uma vez enviados ao GitHub, eles ficam no histórico do repositório mesmo que você apague o arquivo depois.</p>
+      </div>
+    </section>
+
+    <nav class="lesson-nav container" aria-label="Navegação entre aulas">
+      <a class="lesson-nav__link lesson-nav__link--prev" href="projeto-pratico.html">
+        <span class="lesson-nav__label">← Aula anterior</span>
+        <span class="lesson-nav__title">Projeto Prático</span>
+      </a>
+      <a class="lesson-nav__link lesson-nav__link--next" href="github-pages.html">
+        <span class="lesson-nav__label">Próxima aula →</span>
+        <span class="lesson-nav__title">GitHub Pages</span>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__grid">
+      <div>
+        <div class="brand"><span class="brand__mark" aria-hidden="true">&lt;/&gt;</span>codigozero</div>
+        <p>Curso gratuito e de código aberto de desenvolvimento web front-end, feito com HTML, CSS e JavaScript puro para quem está começando do absoluto zero.</p>
+      </div>
+      <div>
+        <h4>Curso</h4>
+        <ul>
+          <li><a href="html.html">HTML</a></li>
+          <li><a href="css.html">CSS</a></li>
+          <li><a href="javascript.html">JavaScript</a></li>
+          <li><a href="exercicios.html">Exercícios</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Recursos</h4>
+        <ul>
+          <li><a href="https://github.com/Frostbr00/codigozero" target="_blank" rel="noopener">Código no GitHub</a></li>
+          <li><a href="github-pages.html">Publicar seu site</a></li>
+          <li><a href="git-github.html">Git e GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container site-footer__bottom">
+      <span>© 2026 codigozero — Licença MIT</span>
+      <span>Feito com HTML, CSS e JavaScript puro</span>
+    </div>
+  </footer>
+
+  <button class="back-to-top" data-back-to-top aria-label="Voltar ao topo">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+
+  <script src="../js/search-data.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

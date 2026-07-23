@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>O que é Front-end? — codigozero</title>
+  <meta name="description" content="Entenda o que é Front-end, Back-end e Full Stack, e como o navegador interpreta HTML, CSS e JavaScript para montar um site.">
+  <link rel="icon" type="image/svg+xml" href="../favicon/favicon.svg">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-lesson-id="frontend">
+  <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo</a>
+  <div class="reading-progress"><div class="reading-progress__bar" data-reading-progress></div></div>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="../index.html">
+        <span class="brand__mark" aria-hidden="true">&lt;/&gt;</span>
+        codigozero
+      </a>
+
+      <button class="icon-btn nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+
+      <nav class="main-nav" id="menu-principal" data-main-nav aria-label="Navegação principal">
+        <ul class="main-nav__list">
+          <li><a class="main-nav__link" href="../index.html">Início</a></li>
+          <li><a class="main-nav__link" href="o-que-e-frontend.html" aria-current="page">O que é Front-end</a></li>
+          <li><a class="main-nav__link" href="vscode.html">VS Code</a></li>
+          <li><a class="main-nav__link" href="html.html">HTML</a></li>
+          <li><a class="main-nav__link" href="css.html">CSS</a></li>
+          <li><a class="main-nav__link" href="javascript.html">JavaScript</a></li>
+          <li><a class="main-nav__link" href="projeto-pratico.html">Projeto Prático</a></li>
+          <li><a class="main-nav__link" href="git-github.html">Git e GitHub</a></li>
+          <li><a class="main-nav__link" href="github-pages.html">GitHub Pages</a></li>
+          <li><a class="main-nav__link" href="exercicios.html">Exercícios</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <div class="search-wrap">
+          <button class="icon-btn" data-search-toggle aria-label="Buscar no curso">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          </button>
+          <div class="search-box" data-search-box>
+            <input type="search" data-search-input placeholder="Buscar aulas..." aria-label="Buscar aulas">
+            <div class="search-results" data-search-results></div>
+          </div>
+        </div>
+        <button class="icon-btn" data-theme-toggle aria-pressed="false" aria-label="Alternar modo escuro">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="breadcrumb container" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="../index.html">Início</a></li>
+      <li aria-current="page">O que é Front-end</li>
+    </ol>
+  </nav>
+
+  <main id="conteudo-principal">
+    <section class="page-hero container">
+      <span class="eyebrow">Aula 02</span>
+      <h1>O que é Front-end?</h1>
+      <p class="lede">Antes de escrever a primeira linha de código, você precisa entender onde o front-end se encaixa no funcionamento de um site. É isso que vamos ver nesta aula.</p>
+    </section>
+
+    <section class="container">
+      <h2>Front-end</h2>
+      <p><strong>Front-end</strong> é a parte de um site ou aplicativo com a qual a pessoa que usa interage diretamente: os textos, as cores, os botões, os menus, as animações. É tudo o que aparece na tela do navegador.</p>
+      <p>Quem trabalha com front-end usa três tecnologias principais, que você vai aprender neste curso:</p>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card__icon" aria-hidden="true">🧱</div>
+          <h3>HTML</h3>
+          <p>Define a estrutura e o conteúdo da página: títulos, parágrafos, imagens, listas.</p>
+        </div>
+        <div class="card">
+          <div class="card__icon" aria-hidden="true">🎨</div>
+          <h3>CSS</h3>
+          <p>Define a aparência: cores, espaçamentos, fontes e como os elementos se organizam na tela.</p>
+        </div>
+        <div class="card">
+          <div class="card__icon" aria-hidden="true">⚙️</div>
+          <h3>JavaScript</h3>
+          <p>Define o comportamento: o que acontece quando você clica em um botão, envia um formulário, etc.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="container">
+      <h2>Back-end</h2>
+      <p><strong>Back-end</strong> é a parte que a pessoa usuária não vê diretamente: o servidor, o banco de dados e as regras que processam as informações. Quando você faz login em um site, é o back-end que confere sua senha no banco de dados e decide se você pode entrar.</p>
+      <p>Tecnologias comuns de back-end incluem linguagens como PHP, Python, Java, Node.js e bancos de dados como MySQL e PostgreSQL — nenhuma delas é usada neste curso, que foca 100% em front-end puro.</p>
+    </section>
+
+    <section class="container">
+      <h2>Full Stack</h2>
+      <p><strong>Full Stack</strong> é o profissional (ou o projeto) que trabalha tanto no front-end quanto no back-end. Ele entende como a interface se comunica com o servidor e o banco de dados de ponta a ponta.</p>
+      <figure>
+        <img src="../images/frontend-backend-fullstack.svg" alt="Três blocos lado a lado: Front-end (HTML, CSS, JavaScript — o que o usuário vê), Back-end (servidor, banco de dados, regras de negócio) e Full Stack (a união dos dois lados).">
+        <figcaption class="sub" style="margin-top:0.5rem;color:var(--color-text-soft);font-size:0.85rem;">Front-end, Back-end e Full Stack representam diferentes partes (ou combinações) de um mesmo sistema.</figcaption>
+      </figure>
+    </section>
+
+    <section class="container">
+      <h2>Como funciona um site</h2>
+      <p>Todo site depende de uma conversa entre dois computadores: o seu (o <strong>cliente</strong>, rodando o navegador) e o computador que guarda os arquivos do site (o <strong>servidor</strong>). Essa conversa segue, resumidamente, três passos:</p>
+      <ol class="list-plain">
+        <li>Você digita um endereço (URL) ou clica em um link no navegador.</li>
+        <li>O navegador envia um pedido ao servidor perguntando "me envie essa página".</li>
+        <li>O servidor responde enviando os arquivos HTML, CSS e JavaScript daquela página.</li>
+      </ol>
+      <figure>
+        <img src="../images/cliente-servidor.svg" alt="Diagrama mostrando o navegador pedindo uma página ao servidor, o servidor respondendo com os arquivos HTML, CSS e JavaScript, e o navegador desenhando a página na tela.">
+      </figure>
+    </section>
+
+    <section class="container">
+      <h2>Como o navegador interpreta HTML, CSS e JavaScript</h2>
+      <p>Depois de receber os arquivos, o navegador faz um processo em etapas para transformar código em uma tela visível:</p>
+      <table>
+        <thead>
+          <tr><th>Etapa</th><th>O que acontece</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1. Leitura do HTML</td><td>O navegador lê o HTML de cima para baixo e monta uma estrutura em árvore chamada <strong>DOM</strong> (Document Object Model).</td></tr>
+          <tr><td>2. Leitura do CSS</td><td>O navegador aplica as regras de estilo a cada elemento da árvore, calculando cor, tamanho e posição.</td></tr>
+          <tr><td>3. Execução do JavaScript</td><td>O navegador executa o código JavaScript, que pode alterar o HTML e o CSS em tempo real, respondendo a cliques e outras ações.</td></tr>
+          <tr><td>4. Renderização</td><td>Com tudo calculado, o navegador finalmente pinta os pixels na tela — é isso que você vê como "o site".</td></tr>
+        </tbody>
+      </table>
+      <div class="callout callout--dica">
+        <p class="callout__title">💡 Dica</p>
+        <p>Esse processo se repete toda vez que o JavaScript altera algo na página — por isso um site pode "mudar" sem que você precise recarregar a página inteira.</p>
+      </div>
+    </section>
+
+    <nav class="lesson-nav container" aria-label="Navegação entre aulas">
+      <a class="lesson-nav__link lesson-nav__link--prev" href="../index.html">
+        <span class="lesson-nav__label">← Aula anterior</span>
+        <span class="lesson-nav__title">Início</span>
+      </a>
+      <a class="lesson-nav__link lesson-nav__link--next" href="vscode.html">
+        <span class="lesson-nav__label">Próxima aula →</span>
+        <span class="lesson-nav__title">Visual Studio Code</span>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__grid">
+      <div>
+        <div class="brand"><span class="brand__mark" aria-hidden="true">&lt;/&gt;</span>codigozero</div>
+        <p>Curso gratuito e de código aberto de desenvolvimento web front-end, feito com HTML, CSS e JavaScript puro para quem está começando do absoluto zero.</p>
+      </div>
+      <div>
+        <h4>Curso</h4>
+        <ul>
+          <li><a href="html.html">HTML</a></li>
+          <li><a href="css.html">CSS</a></li>
+          <li><a href="javascript.html">JavaScript</a></li>
+          <li><a href="exercicios.html">Exercícios</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Recursos</h4>
+        <ul>
+          <li><a href="https://github.com/Frostbr00/codigozero" target="_blank" rel="noopener">Código no GitHub</a></li>
+          <li><a href="github-pages.html">Publicar seu site</a></li>
+          <li><a href="git-github.html">Git e GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container site-footer__bottom">
+      <span>© 2026 codigozero — Licença MIT</span>
+      <span>Feito com HTML, CSS e JavaScript puro</span>
+    </div>
+  </footer>
+
+  <button class="back-to-top" data-back-to-top aria-label="Voltar ao topo">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+
+  <script src="../js/search-data.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

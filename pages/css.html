@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS — codigozero</title>
+  <meta name="description" content="Aprenda CSS do zero: como conectar CSS ao HTML, seletores, classes e IDs, cores, fontes, box model, display, position, Flexbox, Grid, responsividade e animações, com exemplos práticos e comentados.">
+  <link rel="icon" type="image/svg+xml" href="../favicon/favicon.svg">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-lesson-id="css">
+  <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo</a>
+  <div class="reading-progress"><div class="reading-progress__bar" data-reading-progress></div></div>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="../index.html">
+        <span class="brand__mark" aria-hidden="true">&lt;/&gt;</span>
+        codigozero
+      </a>
+
+      <button class="icon-btn nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+
+      <nav class="main-nav" id="menu-principal" data-main-nav aria-label="Navegação principal">
+        <ul class="main-nav__list">
+          <li><a class="main-nav__link" href="../index.html">Início</a></li>
+          <li><a class="main-nav__link" href="o-que-e-frontend.html">O que é Front-end</a></li>
+          <li><a class="main-nav__link" href="vscode.html">VS Code</a></li>
+          <li><a class="main-nav__link" href="html.html">HTML</a></li>
+          <li><a class="main-nav__link" href="css.html" aria-current="page">CSS</a></li>
+          <li><a class="main-nav__link" href="javascript.html">JavaScript</a></li>
+          <li><a class="main-nav__link" href="projeto-pratico.html">Projeto Prático</a></li>
+          <li><a class="main-nav__link" href="git-github.html">Git e GitHub</a></li>
+          <li><a class="main-nav__link" href="github-pages.html">GitHub Pages</a></li>
+          <li><a class="main-nav__link" href="exercicios.html">Exercícios</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <div class="search-wrap">
+          <button class="icon-btn" data-search-toggle aria-label="Buscar no curso">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          </button>
+          <div class="search-box" data-search-box>
+            <input type="search" data-search-input placeholder="Buscar aulas..." aria-label="Buscar aulas">
+            <div class="search-results" data-search-results></div>
+          </div>
+        </div>
+        <button class="icon-btn" data-theme-toggle aria-pressed="false" aria-label="Alternar modo escuro">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="breadcrumb container" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="../index.html">Início</a></li>
+      <li aria-current="page">CSS</li>
+    </ol>
+  </nav>
+
+  <main id="conteudo-principal">
+    <section class="page-hero container">
+      <span class="eyebrow">Aula 05</span>
+      <h1>CSS</h1>
+      <p class="lede">CSS (Cascading Style Sheets) é a linguagem que cuida da aparência e do layout do seu HTML: cores, espaçamentos, fontes, tamanhos e a forma como os elementos se organizam na tela. Se o HTML é o esqueleto do site, o CSS é quem veste a roupa. Esta é uma das aulas mais longas do curso — vá com calma e teste cada exemplo.</p>
+    </section>
+
+    <section class="container">
+      <h2>Como o CSS se conecta ao HTML</h2>
+      <p>Existem três formas de aplicar CSS a uma página HTML. Elas fazem a mesma coisa (definem estilos), mas têm alcances bem diferentes.</p>
+      <div class="code-block mt-0">
+        <span class="code-block__label">index.html</span>
+        <pre><code>&lt;head&gt;
+  &lt;!-- 1. Link externo: conecta um arquivo .css separado (RECOMENDADO) --&gt;
+  &lt;link rel="stylesheet" href="estilo.css"&gt;
+
+  &lt;!-- 2. Style interno: um bloco de CSS dentro do próprio HTML,
+       só vale para esta página --&gt;
+  &lt;style&gt;
+    p {
+      color: navy;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;!-- 3. Style inline: CSS direto no atributo do elemento,
+       só vale para aquele elemento específico --&gt;
+  &lt;p style="color: navy;"&gt;Este parágrafo ficou azul-marinho&lt;/p&gt;
+&lt;/body&gt;</code></pre>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Forma</th><th>Onde fica</th><th>Quando usar</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Link externo</td><td>Arquivo <code>.css</code> separado</td><td>Quase sempre — organiza o código e permite reaproveitar o mesmo estilo em várias páginas.</td></tr>
+          <tr><td>Style interno</td><td>Tag <code>&lt;style&gt;</code> no <code>&lt;head&gt;</code></td><td>Testes rápidos ou estilos exclusivos de uma única página.</td></tr>
+          <tr><td>Style inline</td><td>Atributo <code>style=""</code> no elemento</td><td>Raramente — só para um ajuste pontual, é difícil de manter em projetos grandes.</td></tr>
+        </tbody>
+      </table>
+      <p>Neste curso, você vai usar sempre o <strong>link externo</strong>: um arquivo <code>style.css</code> separado, conectado a todas as páginas do site com <code>&lt;link rel="stylesheet" href="..."&gt;</code>.</p>
+      <div class="demo">
+        <p style="color:#4f46e5; font-weight:700;">Este parágrafo foi estilizado com <code>style="color:#4f46e5; font-weight:700;"</code> direto no HTML.</p>
+      </div>
+    </section>
+
+    <section class="container">
+      <h2>Seletores</h2>
+      <p><strong>Seletores</strong> são a forma como o CSS escolhe quais elementos do HTML vão receber um estilo. Os mais usados são:</p>
+      <div class="code-block mt-0">
+        <span class="code-block__label">style.css</span>
+        <pre><code>/* Seletor de tag: afeta TODOS os elementos &lt;p&gt; da página */
+p {
+  color: #333333;
+}
+
+/* Seletor de classe: afeta qualquer elemento com class="destaque" */
+.destaque {
+  color: #4f46e5;
+}
+
+/* Seletor de id: afeta só o elemento com id="titulo-principal" */
+#titulo-principal {
+  font-size: 2rem;
+}
+
+/* Seletor universal: afeta TODOS os elementos da página, sem exceção */
+* {
+  box-sizing: border-box;
+}
+
+/* Seletor descendente: afeta &lt;a&gt; que estão DENTRO de &lt;nav&gt; */
+nav a {
+  text-decoration: underline;
+}</code></pre>
+      </div>
+      <p>Abaixo, simulamos visualmente o efeito de cada tipo de regra (usando estilos embutidos apenas para fins de demonstração nesta aula):</p>
+      <div class="demo">
+        <p style="margin:0;">Parágrafo comum, afetado pela regra de tag <code>p</code></p>
+        <p style="margin-top:0.6rem; color:#4f46e5; font-weight:700;">Parágrafo com a classe <code>.destaque</code></p>
+        <p style="margin-top:0.6rem; font-size:1.6rem; color:#06b6d4;">Elemento com o id <code>#titulo-principal</code></p>
+      </div>
+    </section>
+
+    <section class="container">
+      <h2>Classes e IDs</h2>
+      <p>Classes (<code>class</code>) e IDs (<code>id</code>) são as duas formas mais comuns de "marcar" um elemento para estilizá-lo. A diferença entre elas é fundamental:</p>
+      <ul class="list-plain">
+        <li><strong>Classe:</strong> pode se repetir várias vezes na mesma página. Use para qualquer estilo que se repete (botões, cards, avisos).</li>
+        <li><strong>ID:</strong> deve ser único — só pode existir um elemento com aquele id em toda a página. Use para elementos únicos (o cabeçalho principal, um formulário específico) ou como "endereço" para links internos e JavaScript.</li>
+      </ul>
+      <div class="code-block mt-0">
+        <span class="code-block__label">index.html + style.css</span>
+        <pre><code>&lt;!-- HTML: a classe .aviso se repete, o id #cabecalho-unico não --&gt;
+&lt;div class="aviso"&gt;Primeiro aviso&lt;/div&gt;
+&lt;div class="aviso"&gt;Segundo aviso&lt;/div&gt;
+&lt;div id="cabecalho-unico"&gt;Só existe um&lt;/div&gt;
+
+/* CSS: */
+.aviso {
+  background: #eef0fd;
+  color: #4338ca;
+}
+
+#cabecalho-unico {
+  background: #fef3c7;
+  border: 2px solid #f59e0b;
+}</code></pre>
+      </div>
+      <div class="demo">
+        <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+          <div style="padding:0.75rem 1rem; border-radius:8px; background:#eef0fd; color:#4338ca; font-weight:600;">.aviso (classe, elemento 1)</div>
+          <div style="padding:0.75rem 1rem; border-radius:8px; background:#eef0fd; color:#4338ca; font-weight:600;">.aviso (classe, elemento 2)</div>
+          <div style="padding:0.75rem 1rem; border-radius:8px; background:#fef3c7; color:#92400e; font-weight:600; border:2px solid #f59e0b;">#cabecalho-unico (id)</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container">
+      <h2>Cores</h2>
+      <p>O CSS aceita várias formas de escrever uma cor. As quatro mais comuns:</p>
+      <div class="code-block mt-0">
+        <span class="code-block__label">style.css</span>
+        <pre><code>/* Nome da cor: fácil de ler, mas com poucas opções */
+h1 {
+  color: tomato;
+}
+
+/* Hexadecimal: o formato mais usado no dia a dia */
+h1 {
+  color: #4f46e5;
+}
+
+/* rgb(): vermelho, verde e azul, de 0 a 255 */
+h1 {
+  color: rgb(6, 182, 212);
+}
+
+/* rgba(): igual ao rgb(), mas com um 4º valor de transparência (0 a 1) */
+h1 {
+  color: rgba(239, 68, 68, 0.5); /* 50% transparente */
+}</code></pre>
+      </div>
+      <div class="demo">
+        <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+          <div style="width:100px;height:64px;border-radius:8px;background:tomato;color:#fff;display:flex;align-items:center;justify-content:center;font-size:0.72rem;text-align:center;padding:0.25rem;">tomato</div>
+          <div style="width:100px;height:64px;border-radius:8px;background:#4f46e5;color:#fff;display:flex;align-items:center;justify-content:center;font-size:0.72rem;text-align:center;padding:0.25rem;">#4f46e5</div>
+          <div style="width:100px;height:64px;border-radius:8px;background:rgb(6,182,212);color:#fff;display:flex;align-items:center;justify-content:center;font-size:0.72rem;text-align:center;padding:0.25rem;">rgb(6,182,212)</div>
+          <div style="width:100px;height:64px;border-radius:8px;background:rgba(239,68,68,0.5);color:#fff;display:flex;align-items:center;justify-content:center;font-size:0.72rem;text-align:center;padding:0.25rem;">rgba(...,0.5)</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container">
+      <h2>Fontes</h2>
+      <p>As propriedades de fonte mais usadas são <code>font-family</code> (qual fonte), <code>font-size</code> (tamanho) e <code>font-weight</code> (espessura/negrito).</p>
+      <div class="code-block mt-0">
+        <span class="code-block__label">style.css</span>
+        <pre><code>p {
+  /* Lista de fontes: o navegador tenta a primeira, se não tiver, tenta a próxima */
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.1rem;   /* rem é relativo ao tamanho de fonte da página */
+  font-weight: 400;    /* 400 = normal, 700 = negrito */
+}</code></pre>
+      </div>
+      <p>Este curso usa apenas <strong>fontes de sistema</strong> (as que já vêm instaladas no computador da pessoa, como Segoe UI, Roboto ou Arial) para o site carregar rápido, sem depender de arquivos externos. Se um dia você quiser usar fontes personalizadas, serviços como o Google Fonts permitem isso — mas eles exigem uma conexão externa, algo que evitamos aqui de propósito.</p>
+      <div class="demo">
+        <p style="font-family:Georgia, 'Times New Roman', serif; font-size:1.3rem; font-weight:400; margin:0;">Esta frase usa font-family: Georgia, serif;</p>
+        <p style="font-family:'Cascadia Code', 'Consolas', monospace; font-size:1rem; font-weight:700; margin-top:0.75rem;">Esta frase usa uma fonte monoespaçada com font-weight: 700;</p>
+      </div>
+    </section>
+
+    <section class="container">
+      <h2>Margin e Padding (o box model)</h2>
+      <p>Todo elemento HTML é, para o CSS, uma caixa retangular composta por quatro camadas — esse conceito se chama <strong>box model</strong> (modelo de caixa):</p>
+      <ul class="list-plain">
+        <li><strong>Conteúdo:</strong> o texto ou imagem em si.</li>
+        <li><strong>Padding:</strong> o espaço interno, entre o conteúdo e a borda da caixa.</li>
+        <li><strong>Border:</strong> a borda da caixa.</li>
+        <li><strong>Margin:</strong> o espaço externo, entre a caixa e os elementos vizinhos.</li>
+      </ul>
+      <div class="code-block mt-0">
+        <span class="code-block__label">style.css</span>
+        <pre><code>.caixa {
+  margin: 20px;   /* espaço para FORA da caixa */
+  padding: 20px;  /* espaço para DENTRO da caixa */
+  border: 2px solid #4f46e5;
+}
+
+/* Também dá para controlar cada lado separadamente */
+.caixa {
+  margin-top: 10px;
+  margin-right: 20px;
+  margin-bottom: 10px;
+  margin-left: 20px;
+}</code></pre>
+      </div>
+      <p>O diagrama abaixo mostra as camadas na prática — cada cor representa uma camada diferente da mesma caixa:</p>
+      <div class="demo">
+        <div style="background:#fbcfe8; padding:24px; border-radius:8px;">
+          <span style="font-size:0.72rem; font-weight:700; color:#831843;">MARGIN (rosa)</span>
+          <div style="background:#bfdbfe; padding:24px; border-radius:8px; margin-top:10px;">
+            <span style="font-size:0.72rem; font-weight:700; color:#1e3a8a;">BORDER + PADDING (azul)</span>
+            <div style="background:#ffffff; border:3px dashed #4f46e5; padding:20px; border-radius:4px; margin-top:10px; text-align:center; font-weight:700; color:#1c1c28;">
+              CONTEÚDO
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container">
+      <h2>Border, Width e Height</h2>
+      <p><code>border</code> desenha uma borda ao redor da caixa; <code>width</code> e <code>height</code> definem largura e altura.</p>
+      <div class="code-block mt-0">
+        <span class="code-block__label">style.css</span>
+        <pre><code>.cartao {
+  width: 220px;
+  height: 100px;
+
+  /* border: espessura | estilo | cor */
+  border: 4px solid #4f46e5;
+  border-radius: 12px; /* arredonda os cantos */
+}</code></pre>
+      </div>
+      <div class="demo">
+        <div style="width:220px; height:100px; border:4px solid #4f46e5; border-radius:12px; background:#eef0fd; display:flex; align-items:center; justify-content:center; color:#4338ca; font-weight:700; text-align:center; max-width:100%;">
+          width: 220px; height: 100px;
+        </div>
+      </div>
+      <div class="callout callout--atencao">
+        <p class="callout__title">⚠️ Atenção</p>
+        <p>Por padrão, o navegador soma <code>padding</code> e <code>border</code> ao <code>width</code> que você definir — uma caixa com <code>width: 200px</code> e <code>padding: 20px</code> pode acabar ocupando 240px de verdade. Para evitar essa confusão, é comum começar todo projeto com <code>* { box-sizing: border-box; }</code>, que faz o padding e a borda ficarem <em>dentro</em> da largura definida.</p>
+      </div>
+    </section>
+
+    <section class="container">
+      <h2>Display</h2>
+      <p>A propriedade <code>display</code> define como um elemento se comporta no fluxo da página:</p>
+      <table>
+        <thead>
+          <tr><th>Valor</th><th>Comportamento</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>block</code></td><td>Ocupa a linha inteira e sempre quebra para uma nova linha (padrão de <code>&lt;div&gt;</code>, <code>&lt;p&gt;</code>, <code>&lt;h1&gt;</code>).</td></tr>
+          <tr><td><code>inline</code></td><td>Fica lado a lado com outros elementos, mas ignora <code>width</code> e <code>height</code> (padrão de <code>&lt;span&gt;</code>, <code>&lt;a&gt;</code>).</td></tr>
+          <tr><td><code>inline-block</code></td><td>Fica lado a lado como o <code>inline</code>, mas respeita <code>width</code> e <code>height</code> como o <code>block</code>.</td></tr>
+          <tr><td><code>none</code></td><td>Remove o elemento da página por completo — ele some e nem o espaço dele fica reservado.</td></tr>
+        </tbody>
+      </table>
+      <div class="code-block mt-0">
+        <span class="code-block__label">style.css</span>
+        <pre><code>.bloco        { display: block; }
+.em-linha     { display: inline; }
+.em-linha-bloco { display: inline-block; width: 100px; }
+.escondido    { display: none; } /* some da página */</code></pre>
+      </div>
+      <div class="demo">
+        <p style="margin-bottom:0.5rem; font-size:0.8rem; color:var(--color-text-soft);">display: block (cada um ocupa a linha toda)</p>
+        <div style="display:block; background:#eef0fd; padding:0.4rem 0.8rem; border-radius:6px; margin-bottom:0.5rem;">Bloco 1</div>
+        <div style="display:block; background:#eef0fd; padding:0.4rem 0.8rem; border-radius:6px;">Bloco 2</div>
+
+        <p style="margin-top:1rem; margin-bottom:0.5rem; font-size:0.8rem; color:var(--color-text-soft);">display: inline (lado a lado, ignora width/height)</p>
+        <span style="display:inline; background:#dcfce7; padding:0.4rem 0.8rem; border-radius:6px;">inline A</span>
+        <span style="display:inline; background:#dcfce7; padding:0.4rem 0.8rem; border-radius:6px;">inline B</span>
+
+        <p style="margin-top:1rem; margin-bottom:0.5rem; font-size:0.8rem; color:var(--color-text-soft);">display: inline-block (lado a lado, mas aceita width/height)</p>
+        <span style="display:inline-block; width:100px; height:50px; background:#fef3c7; border-radius:6px; text-align:center; line-height:50px;">100x50</span>
+        <span style="display:inline-block; width:60px; height:80px; background:#fef3c7; border-radius:6px; text-align:center; line-height:80px;">60x80</span>
+      </div>
+    </section>
+
+    <section class="container">
+      <h2>Position</h2>
+      <p>A propriedade <code>position</code> controla como um elemento se posiciona na página, geralmente combinada com <code>top</code>, <code>right</code>, <code>bottom</code> e <code>left</code>.</p>
+      <table>
+        <thead>
+          <tr><th>Valor</th><th>Comportamento</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>static</code></td><td>Padrão de todo elemento — segue o fluxo normal da página, ignora <code>top</code>/<code>left</code>.</td></tr>
+          <tr><td><code>relative</code></td><td>Segue o fluxo normal, mas pode ser deslocado com <code>top</code>/<code>left</code> em relação à sua própria posição original.</td></tr>
+          <tr><td><code>absolute</code></td><td>Sai do fluxo normal e se posiciona em relação ao ancestral mais próximo que tenha <code>position: relative</code> (ou ao próprio documento, se não houver nenhum).</td></tr>
+          <tr><td><code>fixed</code></td><td>Se posiciona em relação à janela do navegador e não se move quando a página rola — útil para menus fixos.</td></tr>
+          <tr><td><code>sticky</code></td><td>Se comporta como <code>relative</code> até certo ponto da rolagem, depois "gruda" na tela como <code>fixed</code>.</td></tr>
+        </tbody>
+      </table>
+      <div class="code-block mt-0">
+        <span class="code-block__label">style.css</span>
+        <pre><code>.container {
+  position: relative; /* vira a "referência" para o filho absoluto */
+}
+
+.selo {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+}</code></pre>
+      </div>
+      <div class="demo">
+        <div style="position:relative; width:100%; max-width:280px; height:120px; background:#eef0fd; border-radius:12px;">
+          <p style="padding:1rem; margin:0; color:#4338ca;">Container com <code>position: relative;</code></p>
+          <span style="position:absolute; top:-10px; right:-10px; background:#ef4444; color:#fff; font-size:0.7rem; font-weight:700; padding:0.3rem 0.6rem; border-radius:999px;">absolute</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="container">
+      <h2>Flexbox</h2>
+      <p><strong>Flexbox</strong> é um sistema de layout para organizar elementos em uma linha (1 dimensão): uma fileira horizontal ou uma coluna vertical. Ativa-se com <code>display: flex</code> no elemento pai.</p>
+      <div class="code-block mt-0">
+        <span class="code-block__label">style.css</span>
+        <pre><code>.container-flex {
+  display: flex;
+  flex-direction: row;       /* row = linha (padrão), column = coluna */
+  justify-content: space-between; /* alinhamento no eixo principal */
+  align-items: center;       /* alinhamento no eixo cruzado */
+  gap: 1rem;                 /* espaço entre os itens */
+}</code></pre>
+      </div>
+      <div class="demo">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap; background:var(--color-bg-elevated); border:1px solid var(--color-border); padding:1rem; border-radius:12px;">
+          <div style="background:#4f46e5; color:#fff; padding:0.75rem 1rem; border-radius:8px;">item 1</div>
+          <div style="background:#06b6d4; color:#fff; padding:0.75rem 1rem; border-radius:8px;">item 2</div>
+          <div style="background:#10b981; color:#fff; padding:0.75rem 1rem; border-radius:8px;">item 3</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container">
+      <h2>Grid</h2>
+      <p><strong>CSS Grid</strong> é um sistema de layout para organizar elementos em linhas e colunas ao mesmo tempo (2 dimensões). Ativa-se com <code>display: grid</code> no elemento pai.</p>
+      <div class="code-block mt-0">
+        <span class="code-block__label">style.css</span>
+        <pre><code>.container-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 colunas de largura igual */
+  gap: 0.75rem; /* espaço entre linhas e colunas */
+}</code></pre>
+      </div>
+      <div class="demo">
+        <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:0.75rem;">
+          <div style="background:#4f46e5; color:#fff; padding:1rem; border-radius:8px; text-align:center;">1</div>
+          <div style="background:#06b6d4; color:#fff; padding:1rem; border-radius:8px; text-align:center;">2</div>
+          <div style="background:#10b981; color:#fff; padding:1rem; border-radius:8px; text-align:center;">3</div>
+          <div style="background:#f59e0b; color:#fff; padding:1rem; border-radius:8px; text-align:center;">4</div>
+          <div style="background:#ef4444; color:#fff; padding:1rem; border-radius:8px; text-align:center;">5</div>
+          <div style="background:#8b5cf6; color:#fff; padding:1rem; border-radius:8px; text-align:center;">6</div>
+        </div>
+      </div>
+      <div class="callout callout--dica">
+        <p class="callout__title">💡 Dica</p>
+        <p>Use <strong>Flexbox</strong> quando o layout for de uma dimensão só (uma barra de navegação, uma linha de botões). Use <strong>Grid</strong> quando precisar organizar linhas E colunas ao mesmo tempo (uma galeria de cartões, o layout geral da página).</p>
+      </div>
+    </section>
+
+    <section class="container">
+      <h2>Responsividade e Media Queries</h2>
+      <p><strong>Responsividade</strong> é fazer o site se adaptar bem a qualquer tamanho de tela — celular, tablet ou monitor. A ferramenta principal para isso são as <strong>media queries</strong>, que aplicam regras de CSS apenas quando certa condição (geralmente a largura da tela) é atendida.</p>
+      <div class="code-block mt-0">
+        <span class="code-block__label">style.css</span>
+        <pre><code>/* Estilo padrão: pensado primeiro para telas pequenas (mobile-first) */
+.coluna {
+  width: 100%;
+}
+
+/* A partir de 768px de largura, muda o comportamento */
+@media (max-width: 768px) {
+  .menu {
+    flex-direction: column; /* empilha o menu em telas menores */
+  }
+}
+
+@media (min-width: 769px) {
+  .coluna {
+    width: 50%; /* em telas maiores, duas colunas lado a lado */
+  }
+}</code></pre>
+      </div>
+      <p>A prática recomendada é o <strong>mobile-first</strong>: escrever o CSS pensando primeiro na tela pequena e depois usar media queries para "melhorar" o layout em telas maiores — em vez do caminho contrário.</p>
+      <p>Media queries de verdade exigem um bloco <code>&lt;style&gt;</code> ou arquivo <code>.css</code>, então não dá para demonstrá-las com estilo inline nesta caixa. Mas a caixa abaixo usa <code>width: clamp(...)</code>, uma técnica fluida que também faz parte do pensamento responsivo — ela muda de tamanho sozinha, sem quebrar em um ponto fixo:</p>
+      <div class="demo">
+        <div style="width:clamp(140px, 60%, 420px); padding:1rem; background:#eef0fd; color:#4338ca; border-radius:12px; font-weight:600; text-align:center;">
+          width: clamp(140px, 60%, 420px)
+        </div>
+        <p style="margin-top:0.75rem; font-size:0.85rem;">Redimensione a janela do navegador (ou gire o celular) para ver esta caixa mudar de largura suavemente.</p>
+      </div>
+    </section>
+
+    <section class="container">
+      <h2>Animações, hover, transition e transform</h2>
+      <p>O CSS também consegue criar movimento e interatividade, sem precisar de nenhuma linha de JavaScript:</p>
+      <ul class="list-plain">
+        <li><strong><code>:hover</code></strong> aplica um estilo enquanto o mouse está sobre o elemento.</li>
+        <li><strong><code>transition</code></strong> faz uma mudança de estilo acontecer de forma suave e gradual, em vez de instantânea.</li>
+        <li><strong><code>transform</code></strong> move, gira ou redimensiona um elemento visualmente, sem afetar o espaço que ele ocupa no layout.</li>
+      </ul>
+      <div class="code-block mt-0">
+        <span class="code-block__label">style.css</span>
+        <pre><code>.botao {
+  background: #4f46e5;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+
+  /* Anuncia que qualquer mudança em "transform" deve durar 0.2s,
+     em vez de acontecer de uma vez */
+  transition: transform 0.2s ease;
+}
+
+/* Estilo aplicado só enquanto o mouse está em cima do botão */
+.botao:hover {
+  transform: scale(1.08); /* cresce 8% */
+}</code></pre>
+      </div>
+      <p>Nesse exemplo, ao passar o mouse sobre o botão, ele <strong>cresce suavemente</strong> em 8% do tamanho original e volta ao normal, também suavemente, assim que o mouse sai — tudo isso acontece durante 0.2 segundo, graças ao <code>transition</code>. Esta aula usa apenas descrição e código para esse tópico, porque simular um <code>:hover</code> ao vivo exigiria um bloco <code>&lt;style&gt;</code> na página, algo que evitamos aqui — mas você já pode testar esse código no seu próprio arquivo <code>style.css</code>.</p>
+    </section>
+
+    <nav class="lesson-nav container" aria-label="Navegação entre aulas">
+      <a class="lesson-nav__link lesson-nav__link--prev" href="html.html">
+        <span class="lesson-nav__label">← Aula anterior</span>
+        <span class="lesson-nav__title">HTML</span>
+      </a>
+      <a class="lesson-nav__link lesson-nav__link--next" href="javascript.html">
+        <span class="lesson-nav__label">Próxima aula →</span>
+        <span class="lesson-nav__title">JavaScript</span>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__grid">
+      <div>
+        <div class="brand"><span class="brand__mark" aria-hidden="true">&lt;/&gt;</span>codigozero</div>
+        <p>Curso gratuito e de código aberto de desenvolvimento web front-end, feito com HTML, CSS e JavaScript puro para quem está começando do absoluto zero.</p>
+      </div>
+      <div>
+        <h4>Curso</h4>
+        <ul>
+          <li><a href="html.html">HTML</a></li>
+          <li><a href="css.html">CSS</a></li>
+          <li><a href="javascript.html">JavaScript</a></li>
+          <li><a href="exercicios.html">Exercícios</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Recursos</h4>
+        <ul>
+          <li><a href="https://github.com/Frostbr00/codigozero" target="_blank" rel="noopener">Código no GitHub</a></li>
+          <li><a href="github-pages.html">Publicar seu site</a></li>
+          <li><a href="git-github.html">Git e GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container site-footer__bottom">
+      <span>© 2026 codigozero — Licença MIT</span>
+      <span>Feito com HTML, CSS e JavaScript puro</span>
+    </div>
+  </footer>
+
+  <button class="back-to-top" data-back-to-top aria-label="Voltar ao topo">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+
+  <script src="../js/search-data.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

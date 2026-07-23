@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 220" role="img" aria-labelledby="titulo-diagrama desc-diagrama">
+  <title id="titulo-diagrama">Como o navegador exibe um site</title>
+  <desc id="desc-diagrama">O navegador faz um pedido ao servidor, que responde com arquivos HTML, CSS e JavaScript, e o navegador então monta a página na tela.</desc>
+  <defs>
+    <marker id="seta" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4f46e5"/>
+    </marker>
+  </defs>
+  <style>
+    .box { fill: #eef0fd; stroke: #4f46e5; stroke-width: 2; }
+    .label { font: 700 15px 'Segoe UI', sans-serif; fill: #1c1c28; }
+    .sub { font: 12px 'Segoe UI', sans-serif; fill: #52526b; }
+    .arrow-label { font: 12px 'Segoe UI', sans-serif; fill: #4f46e5; }
+    .line { stroke: #4f46e5; stroke-width: 2; marker-end: url(#seta); fill: none; }
+  </style>
+
+  <rect x="20" y="60" width="170" height="100" rx="12" class="box"/>
+  <text x="105" y="105" class="label" text-anchor="middle">Navegador</text>
+  <text x="105" y="125" class="sub" text-anchor="middle">(Chrome, Edge, Firefox)</text>
+
+  <rect x="450" y="60" width="170" height="100" rx="12" class="box"/>
+  <text x="535" y="105" class="label" text-anchor="middle">Servidor</text>
+  <text x="535" y="125" class="sub" text-anchor="middle">(guarda os arquivos do site)</text>
+
+  <path d="M190,95 H450" class="line"/>
+  <text x="320" y="85" class="arrow-label" text-anchor="middle">1. Pede a página (URL)</text>
+
+  <path d="M450,140 H190" class="line"/>
+  <text x="320" y="160" class="arrow-label" text-anchor="middle">2. Envia HTML, CSS e JS</text>
+
+  <text x="105" y="200" class="sub" text-anchor="middle">3. O navegador lê os arquivos e desenha a tela</text>
+</svg>

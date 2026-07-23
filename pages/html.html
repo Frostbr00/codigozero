@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTML — codigozero</title>
+  <meta name="description" content="Aprenda HTML do zero: estrutura de documento, head, body, títulos, parágrafos, links, imagens, listas, tabelas, formulários, botões e as tags semânticas do HTML5.">
+  <link rel="icon" type="image/svg+xml" href="../favicon/favicon.svg">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-lesson-id="html">
+  <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo</a>
+  <div class="reading-progress"><div class="reading-progress__bar" data-reading-progress></div></div>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="../index.html">
+        <span class="brand__mark" aria-hidden="true">&lt;/&gt;</span>
+        codigozero
+      </a>
+
+      <button class="icon-btn nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+
+      <nav class="main-nav" id="menu-principal" data-main-nav aria-label="Navegação principal">
+        <ul class="main-nav__list">
+          <li><a class="main-nav__link" href="../index.html">Início</a></li>
+          <li><a class="main-nav__link" href="o-que-e-frontend.html">O que é Front-end</a></li>
+          <li><a class="main-nav__link" href="vscode.html">VS Code</a></li>
+          <li><a class="main-nav__link" href="html.html" aria-current="page">HTML</a></li>
+          <li><a class="main-nav__link" href="css.html">CSS</a></li>
+          <li><a class="main-nav__link" href="javascript.html">JavaScript</a></li>
+          <li><a class="main-nav__link" href="projeto-pratico.html">Projeto Prático</a></li>
+          <li><a class="main-nav__link" href="git-github.html">Git e GitHub</a></li>
+          <li><a class="main-nav__link" href="github-pages.html">GitHub Pages</a></li>
+          <li><a class="main-nav__link" href="exercicios.html">Exercícios</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <div class="search-wrap">
+          <button class="icon-btn" data-search-toggle aria-label="Buscar no curso">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          </button>
+          <div class="search-box" data-search-box>
+            <input type="search" data-search-input placeholder="Buscar aulas..." aria-label="Buscar aulas">
+            <div class="search-results" data-search-results></div>
+          </div>
+        </div>
+        <button class="icon-btn" data-theme-toggle aria-pressed="false" aria-label="Alternar modo escuro">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="breadcrumb container" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="../index.html">Início</a></li>
+      <li aria-current="page">HTML</li>
+    </ol>
+  </nav>
+
+  <main id="conteudo-principal">
+    <section class="page-hero container">
+      <span class="eyebrow">Aula 04</span>
+      <h1>HTML</h1>
+      <p class="lede">HTML é o esqueleto de toda página web: é ele quem define o que existe na página — títulos, parágrafos, imagens, listas, formulários — antes de qualquer cor ou animação entrar em cena. Nesta aula você vai aprender as tags mais usadas do dia a dia, uma por uma, sempre vendo o código e o resultado renderizado lado a lado.</p>
+    </section>
+
+    <section class="container">
+      <h2>O que é HTML e a estrutura básica de um documento</h2>
+      <p><strong>HTML</strong> significa <em>HyperText Markup Language</em> (Linguagem de Marcação de Hipertexto). Não é uma linguagem de programação — ela não tem lógica, condições ou repetições, como o JavaScript. Ela serve para <strong>marcar</strong> o conteúdo, dizendo ao navegador "isto aqui é um título", "isto aqui é um parágrafo", "isto aqui é uma imagem".</p>
+      <p>Cada pedacinho de conteúdo é envolvido por uma <strong>tag</strong> (etiqueta). A maioria das tags vem em par: uma de abertura (<code>&lt;p&gt;</code>) e uma de fechamento (<code>&lt;/p&gt;</code>), com o conteúdo no meio. Algumas tags são "vazias" e não precisam de fechamento, como <code>&lt;img&gt;</code> e <code>&lt;br&gt;</code>.</p>
+      <p>Todo arquivo <code>.html</code> segue o mesmo esqueleto básico, com cinco peças fixas:</p>
+      <ul class="list-check">
+        <li><code>&lt;!DOCTYPE html&gt;</code> — avisa o navegador que este documento usa HTML5, a versão atual do HTML.</li>
+        <li><code>&lt;html&gt;</code> — a tag "raiz", que envolve todo o resto do documento.</li>
+        <li><code>&lt;head&gt;</code> — informações que não aparecem na tela (título da aba, configurações, links para CSS).</li>
+        <li><code>&lt;body&gt;</code> — tudo o que aparece de fato na tela do navegador.</li>
+        <li>Atributo <code>lang="pt-BR"</code> na tag <code>&lt;html&gt;</code> — diz ao navegador (e a leitores de tela) que o conteúdo está em português do Brasil.</li>
+      </ul>
+      <div class="code-block">
+        <span class="code-block__label">HTML</span>
+        <pre><code>&lt;!-- Todo documento HTML começa assim --&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang="pt-BR"&gt;
+&lt;head&gt;
+  &lt;!-- Configurações e metadados: não aparecem na tela --&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;Minha primeira página&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;!-- Aqui dentro fica tudo que o visitante enxerga --&gt;
+  &lt;h1&gt;Olá, mundo!&lt;/h1&gt;
+  &lt;p&gt;Esta é a minha primeira página em HTML.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      </div>
+      <p>Repare que as tags formam "caixinhas" umas dentro das outras: o <code>&lt;body&gt;</code> está dentro do <code>&lt;html&gt;</code>, o <code>&lt;h1&gt;</code> está dentro do <code>&lt;body&gt;</code>. Essa organização em camadas é chamada de <strong>aninhamento</strong>, e a indentação (os espaços no início da linha) existe só para facilitar a leitura humana — o navegador ignora espaços extras.</p>
+    </section>
+
+    <section class="container">
+      <h2>A tag &lt;head&gt;</h2>
+      <p>O <code>&lt;head&gt;</code> é a "sala de máquinas" da página: contém informações importantes para o navegador e para os mecanismos de busca, mas nada que apareça diretamente na tela. As tags mais comuns dentro dele são:</p>
+      <ul class="list-check">
+        <li><code>&lt;meta charset="UTF-8"&gt;</code> — define a codificação de caracteres. Com UTF-8, acentos e o "ç" do português aparecem corretamente, sem símbolos estranhos.</li>
+        <li><code>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</code> — diz ao navegador do celular para usar a largura real da tela, essencial para a página ficar responsiva.</li>
+        <li><code>&lt;title&gt;</code> — o texto que aparece na aba do navegador e nos resultados do Google.</li>
+        <li><code>&lt;meta name="description" content="..."&gt;</code> — um resumo curto da página, usado pelos mecanismos de busca como o texto abaixo do link nos resultados.</li>
+      </ul>
+      <div class="code-block">
+        <span class="code-block__label">HTML</span>
+        <pre><code>&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;Padaria do Zé — Pães artesanais&lt;/title&gt;
+  &lt;meta name="description" content="Pães, bolos e salgados artesanais feitos todos os dias. Peça pelo WhatsApp e receba em casa."&gt;
+&lt;/head&gt;</code></pre>
+      </div>
+      <p>Nenhum desses elementos aparece visualmente na página — por isso não há um <code>.demo</code> aqui. O efeito deles aparece na aba do navegador, no compartilhamento em redes sociais e nos resultados de busca.</p>
+    </section>
+
+    <section class="container">
+      <h2>A tag &lt;body&gt;</h2>
+      <p>O <code>&lt;body&gt;</code> é onde a mágica visual acontece: tudo o que você quer que a pessoa veja — textos, imagens, botões, formulários — fica dentro dele. Um documento HTML só pode ter <strong>um único</strong> <code>&lt;body&gt;</code>, e é dentro dele que vamos colocar praticamente todo o resto desta aula.</p>
+      <div class="code-block">
+        <span class="code-block__label">HTML</span>
+        <pre><code>&lt;body&gt;
+  &lt;h1&gt;Padaria do Zé&lt;/h1&gt;
+  &lt;p&gt;Pão quentinho todos os dias, direto do forno para a sua mesa.&lt;/p&gt;
+&lt;/body&gt;</code></pre>
+      </div>
+      <div class="demo">
+        <h1>Padaria do Zé</h1>
+        <p>Pão quentinho todos os dias, direto do forno para a sua mesa.</p>
+      </div>
+    </section>
+
+    <section class="container">
+      <h2>Títulos: de &lt;h1&gt; a &lt;h6&gt;</h2>
+      <p>As tags de título vão de <code>&lt;h1&gt;</code> (o mais importante) até <code>&lt;h6&gt;</code> (o menos importante). Elas criam uma <strong>hierarquia</strong> na página, parecida com um sumário: o <code>&lt;h1&gt;</code> é o assunto principal, os <code>&lt;h2&gt;</code> são as seções, os <code>&lt;h3&gt;</code> são subseções dentro de cada seção, e assim por diante.</p>
+      <p>Uma regra de ouro: <strong>use apenas um &lt;h1&gt; por página</strong>, geralmente o título principal do conteúdo. Isso ajuda leitores de tela e mecanismos de busca a entenderem imediatamente do que a página trata.</p>
+      <div class="code-block">
+        <span class="code-block__label">HTML</span>
+        <pre><code>&lt;h1&gt;Curso de HTML e CSS&lt;/h1&gt;
+&lt;h2&gt;Módulo 1: Fundamentos&lt;/h2&gt;
+&lt;h3&gt;Aula 1: O que é HTML&lt;/h3&gt;
+&lt;h3&gt;Aula 2: Tags de texto&lt;/h3&gt;
+&lt;h2&gt;Módulo 2: Estilização&lt;/h2&gt;</code></pre>
+      </div>
+      <div class="demo">
+        <h1>Curso de HTML e CSS</h1>
+        <h2>Módulo 1: Fundamentos</h2>
+        <h3>Aula 1: O que é HTML</h3>
+        <h3>Aula 2: Tags de texto</h3>
+        <h2>Módulo 2: Estilização</h2>
+      </div>
+    </section>
+
+    <section class="container">
+      <h2>Parágrafos: &lt;p&gt;</h2>
+      <p>A tag <code>&lt;p&gt;</code> (de <em>paragraph</em>) é usada para blocos de texto corrido — a tag mais comum de todo documento HTML. Cada <code>&lt;p&gt;</code> cria automaticamente um espaço antes e depois dele, separando visualmente um parágrafo do outro.</p>
+      <div class="code-block">
+        <span class="code-block__label">HTML</span>
+        <pre><code>&lt;p&gt;O HTML organiza o conteúdo da página em blocos.&lt;/p&gt;
+&lt;p&gt;Cada parágrafo novo deve usar uma tag &lt;strong&gt;p&lt;/strong&gt; separada, em vez de várias quebras de linha dentro do mesmo parágrafo.&lt;/p&gt;</code></pre>
+      </div>
+      <div class="demo">
+        <p>O HTML organiza o conteúdo da página em blocos.</p>
+        <p>Cada parágrafo novo deve usar uma tag <strong>p</strong> separada, em vez de várias quebras de linha dentro do mesmo parágrafo.</p>
+      </div>
+    </section>
+
+    <section class="container">
+      <h2>Links: &lt;a&gt;</h2>
+      <p>A tag <code>&lt;a&gt;</code> (de <em>anchor</em>, âncora) cria um link. O endereço de destino vai no atributo <code>href</code>. Sem <code>href</code>, a tag <code>&lt;a&gt;</code> não leva a lugar nenhum.</p>
+      <p>Quando o link aponta para <strong>fora</strong> do seu site, é comum usar dois atributos extras:</p>
+      <ul class="list-check">
+        <li><code>target="_blank"</code> — abre o link em uma nova aba, mantendo o seu site aberto.</li>
+        <li><code>rel="noopener"</code> — por segurança, impede que a página aberta na nova aba tenha acesso a informações da aba original.</li>
+      </ul>
+      <div class="code-block">
+        <span class="code-block__label">HTML</span>
+        <pre><code>&lt;!-- Link interno: para outra página do mesmo site --&gt;
+&lt;a href="contato.html"&gt;Fale conosco&lt;/a&gt;
+
+&lt;!-- Link externo: abre em nova aba, com segurança --&gt;
+&lt;a href="https://developer.mozilla.org" target="_blank" rel="noopener"&gt;
+  Documentação da MDN
+&lt;/a&gt;
+
+&lt;!-- Link para um e-mail --&gt;
+&lt;a href="mailto:contato@padaria.com"&gt;contato@padaria.com&lt;/a&gt;</code></pre>
+      </div>
+      <div class="demo">
+        <p><a class="link-inline" href="#conteudo-principal">Fale conosco</a></p>
+        <p><a class="link-inline" href="https://developer.mozilla.org" target="_blank" rel="noopener">Documentação da MDN</a></p>
+        <p><a class="link-inline" href="mailto:contato@padaria.com">contato@padaria.com</a></p>
+      </div>
+    </section>
+
+    <section class="container">
+      <h2>Imagens: &lt;img&gt;</h2>
+      <p>A tag <code>&lt;img&gt;</code> exibe uma imagem na página. Ela não tem tag de fechamento e depende de dois atributos principais:</p>
+      <ul class="list-check">
+        <li><code>src</code> — o caminho (ou URL) do arquivo de imagem.</li>
+        <li><code>alt</code> — um texto alternativo que descreve a imagem.</li>
+      </ul>
+      <p>O <code>alt</code> não é opcional na prática: leitores de tela usados por pessoas com deficiência visual leem esse texto em voz alta no lugar da imagem, e mecanismos de busca usam esse texto para entender do que a imagem trata. Se a imagem for puramente decorativa, use <code>alt=""</code> (vazio) para que o leitor de tela a ignore — mas nunca omita o atributo por completo.</p>
+      <div class="code-block">
+        <span class="code-block__label">HTML</span>
+        <pre><code>&lt;!-- Bom: alt descritivo, explica o que a imagem mostra --&gt;
+&lt;img src="logo-padaria.png" alt="Logo da Padaria do Zé, com um pão desenhado ao lado do nome"&gt;
+
+&lt;!-- Evite: sem alt, quem usa leitor de tela não sabe o que é essa imagem --&gt;
+&lt;!-- &lt;img src="logo-padaria.png"&gt; --&gt;</code></pre>
+      </div>
+      <div class="demo">
+        <img src="data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' width='320' height='140'&gt;&lt;rect width='100%25' height='100%25' fill='%234f46e5'/&gt;&lt;text x='50%25' y='50%25' fill='white' font-family='sans-serif' font-size='20' text-anchor='middle' dominant-baseline='middle'&gt;Logo da Padaria do Ze&lt;/text&gt;&lt;/svg&gt;" alt="Logo da Padaria do Zé, com um pão desenhado ao lado do nome">
+      </div>
+    </section>
+
+    <section class="container">
+      <h2>Listas: &lt;ul&gt;, &lt;ol&gt; e &lt;li&gt;</h2>
+      <p>Existem dois tipos de lista em HTML, e ambas usam <code>&lt;li&gt;</code> (<em>list item</em>) para cada item:</p>
+      <ul class="list-check">
+        <li><code>&lt;ul&gt;</code> (<em>unordered list</em>) — lista sem ordem definida, exibida com marcadores.</li>
+        <li><code>&lt;ol&gt;</code> (<em>ordered list</em>) — lista numerada, usada quando a ordem importa (um passo a passo, por exemplo).</li>
+      </ul>
+      <div class="code-block">
+        <span class="code-block__label">HTML</span>
+        <pre><code>&lt;!-- Lista não ordenada: a ordem dos itens não importa --&gt;
+&lt;ul&gt;
+  &lt;li&gt;Pão francês&lt;/li&gt;
+  &lt;li&gt;Pão de queijo&lt;/li&gt;
+  &lt;li&gt;Croissant&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;!-- Lista ordenada: a sequência dos passos importa --&gt;
+&lt;ol&gt;
+  &lt;li&gt;Misture a farinha e o fermento&lt;/li&gt;
+  &lt;li&gt;Deixe a massa descansar por 1 hora&lt;/li&gt;
+  &lt;li&gt;Asse por 25 minutos&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+      </div>
+      <div class="demo">
+        <ul class="list-plain">
+          <li>Pão francês</li>
+          <li>Pão de queijo</li>
+          <li>Croissant</li>
+        </ul>
+        <ol class="list-plain" style="margin-top:1rem;">
+          <li>Misture a farinha e o fermento</li>
+          <li>Deixe a massa descansar por 1 hora</li>
+          <li>Asse por 25 minutos</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="container">
+      <h2>Tabelas: &lt;table&gt;</h2>
+      <p>Tabelas organizam dados em linhas e colunas. Use tabelas apenas para <strong>dados tabulares</strong> (como preços, horários, comparações) — nunca para organizar o layout visual da página, isso é trabalho do CSS.</p>
+      <ul class="list-check">
+        <li><code>&lt;table&gt;</code> — envolve a tabela inteira.</li>
+        <li><code>&lt;thead&gt;</code> — o cabeçalho da tabela.</li>
+        <li><code>&lt;tbody&gt;</code> — o corpo, com os dados de fato.</li>
+        <li><code>&lt;tr&gt;</code> (<em>table row</em>) — uma linha.</li>
+        <li><code>&lt;th&gt;</code> (<em>table header</em>) — uma célula de cabeçalho, em negrito por padrão.</li>
+        <li><code>&lt;td&gt;</code> (<em>table data</em>) — uma célula comum de dados.</li>
+      </ul>
+      <div class="code-block">
+        <span class="code-block__label">HTML</span>
+        <pre><code>&lt;table&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th&gt;Produto&lt;/th&gt;
+      &lt;th&gt;Preço&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Pão francês (kg)&lt;/td&gt;
+      &lt;td&gt;R$ 12,90&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Pão de queijo (dúzia)&lt;/td&gt;
+      &lt;td&gt;R$ 18,00&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+      </div>
+      <div class="demo">
+        <table>
+          <thead>
+            <tr><th>Produto</th><th>Preço</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Pão francês (kg)</td><td>R$ 12,90</td></tr>
+            <tr><td>Pão de queijo (dúzia)</td><td>R$ 18,00</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="container">
+      <h2>Formulários: &lt;form&gt;</h2>
+      <p>Formulários são como o HTML coleta informações da pessoa usuária: nome, e-mail, mensagem, preferências. A tag <code>&lt;form&gt;</code> envolve todos os campos, e cada campo costuma vir acompanhado de um <code>&lt;label&gt;</code>, que associa um texto explicativo ao campo — importante para acessibilidade e para que clicar no texto foque o campo.</p>
+      <ul class="list-check">
+        <li><code>&lt;label for="id"&gt;</code> — o texto do campo, ligado pelo atributo <code>for</code> ao <code>id</code> do campo.</li>
+        <li><code>&lt;input type="text"&gt;</code> — campo de texto simples.</li>
+        <li><code>&lt;input type="email"&gt;</code> — campo de e-mail, com validação automática do navegador.</li>
+        <li><code>&lt;input type="password"&gt;</code> — campo de senha, que esconde os caracteres digitados.</li>
+        <li><code>&lt;input type="checkbox"&gt;</code> — caixa de marcação (pode selecionar várias).</li>
+        <li><code>&lt;input type="radio"&gt;</code> — botão de opção (só uma escolha por grupo, com o mesmo <code>name</code>).</li>
+        <li><code>&lt;textarea&gt;</code> — campo de texto com várias linhas.</li>
+        <li><code>&lt;select&gt;</code> e <code>&lt;option&gt;</code> — lista suspensa de opções.</li>
+        <li><code>&lt;button&gt;</code> — o botão que envia o formulário.</li>
+      </ul>
+      <div class="code-block">
+        <span class="code-block__label">HTML</span>
+        <pre><code>&lt;form&gt;
+  &lt;label for="nome"&gt;Nome&lt;/label&gt;
+  &lt;input type="text" id="nome" name="nome" placeholder="Seu nome completo"&gt;
+
+  &lt;label for="email"&gt;E-mail&lt;/label&gt;
+  &lt;input type="email" id="email" name="email" placeholder="voce@email.com"&gt;
+
+  &lt;label for="assunto"&gt;Assunto&lt;/label&gt;
+  &lt;select id="assunto" name="assunto"&gt;
+    &lt;option value="duvida"&gt;Dúvida&lt;/option&gt;
+    &lt;option value="pedido"&gt;Fazer um pedido&lt;/option&gt;
+    &lt;option value="outro"&gt;Outro assunto&lt;/option&gt;
+  &lt;/select&gt;
+
+  &lt;label for="mensagem"&gt;Mensagem&lt;/label&gt;
+  &lt;textarea id="mensagem" name="mensagem" rows="3" placeholder="Escreva aqui..."&gt;&lt;/textarea&gt;
+
+  &lt;!-- checkbox: pode marcar várias opções --&gt;
+  &lt;label&gt;&lt;input type="checkbox" name="newsletter"&gt; Quero receber novidades&lt;/label&gt;
+
+  &lt;button type="submit"&gt;Enviar&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+      </div>
+      <div class="demo">
+        <form onsubmit="return false" style="display:flex;flex-direction:column;gap:0.75rem;max-width:360px;">
+          <div>
+            <label for="demo-nome">Nome</label><br>
+            <input type="text" id="demo-nome" name="nome" placeholder="Seu nome completo">
+          </div>
+          <div>
+            <label for="demo-email">E-mail</label><br>
+            <input type="email" id="demo-email" name="email" placeholder="voce@email.com">
+          </div>
+          <div>
+            <label for="demo-assunto">Assunto</label><br>
+            <select id="demo-assunto" name="assunto">
+              <option value="duvida">Dúvida</option>
+              <option value="pedido">Fazer um pedido</option>
+              <option value="outro">Outro assunto</option>
+            </select>
+          </div>
+          <div>
+            <label for="demo-mensagem">Mensagem</label><br>
+            <textarea id="demo-mensagem" name="mensagem" rows="3" placeholder="Escreva aqui..."></textarea>
+          </div>
+          <label><input type="checkbox" name="newsletter"> Quero receber novidades</label>
+          <button type="submit" class="btn btn--primary">Enviar</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="container">
+      <h2>Botões: &lt;button&gt; vs &lt;a&gt; estilizado</h2>
+      <p>É comum ver um link parecendo um botão visualmente, e isso gera confusão sobre qual tag usar. A regra é simples e baseada no <strong>que a ação faz</strong>, não em como ela parece:</p>
+      <ul class="list-check">
+        <li>Use <code>&lt;button&gt;</code> para ações que acontecem <strong>na própria página</strong>: enviar um formulário, abrir um menu, mostrar/esconder algo com JavaScript.</li>
+        <li>Use <code>&lt;a href="..."&gt;</code> (estilizado para parecer um botão, com uma classe CSS) quando a ação <strong>navega</strong> para outra página ou seção.</li>
+      </ul>
+      <p>Isso importa para acessibilidade: leitores de tela anunciam <code>&lt;button&gt;</code> como "botão" e <code>&lt;a&gt;</code> como "link", e pessoas que navegam pelo teclado esperam comportamentos diferentes de cada um (por exemplo, um link também pode ser aberto em nova aba com Ctrl+clique — um botão, não).</p>
+      <div class="code-block">
+        <span class="code-block__label">HTML</span>
+        <pre><code>&lt;!-- Botão: dispara uma ação nesta mesma página --&gt;
+&lt;button type="button"&gt;Adicionar ao carrinho&lt;/button&gt;
+
+&lt;!-- Link estilizado como botão: leva a outra página --&gt;
+&lt;a class="btn btn--primary" href="cardapio.html"&gt;Ver cardápio completo&lt;/a&gt;</code></pre>
+      </div>
+      <div class="demo">
+        <button type="button" class="btn btn--ghost">Adicionar ao carrinho</button>
+        <a class="btn btn--primary" href="#conteudo-principal" style="margin-left:0.75rem;">Ver cardápio completo</a>
+      </div>
+    </section>
+
+    <section class="container">
+      <h2>&lt;div&gt;: o contêiner genérico</h2>
+      <p>A tag <code>&lt;div&gt;</code> (<em>division</em>) não tem significado próprio — é uma "caixa" neutra usada para agrupar outros elementos, geralmente para aplicar CSS a esse grupo inteiro (por exemplo, um cartão de produto com imagem, título e preço dentro).</p>
+      <p>A regra prática: use <code>&lt;div&gt;</code> só quando <strong>nenhuma tag semântica</strong> (que você vai ver a seguir) descreve melhor aquele agrupamento. Se existe uma tag mais específica para o que você quer dizer, prefira ela.</p>
+      <div class="code-block">
+        <span class="code-block__label">HTML</span>
+        <pre><code>&lt;!-- div agrupando as informações de um card de produto --&gt;
+&lt;div class="card"&gt;
+  &lt;img src="pao-frances.png" alt="Pães franceses recém-assados"&gt;
+  &lt;h3&gt;Pão francês&lt;/h3&gt;
+  &lt;p&gt;R$ 12,90 o quilo&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+      </div>
+      <div class="demo">
+        <div class="card" style="max-width:240px;">
+          <h3>Pão francês</h3>
+          <p>R$ 12,90 o quilo</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="container">
+      <h2>Semântica HTML5</h2>
+      <p>O HTML5 trouxe um conjunto de tags que descrevem o <strong>papel</strong> de cada bloco na página, em vez de tudo ser uma <code>&lt;div&gt;</code> genérica. Isso é chamado de <strong>HTML semântico</strong>. As principais são:</p>
+      <ul class="list-check">
+        <li><code>&lt;header&gt;</code> — o cabeçalho de uma página ou seção: geralmente logo, título e navegação.</li>
+        <li><code>&lt;nav&gt;</code> — um bloco de links de navegação (menu principal, menu de rodapé, breadcrumb).</li>
+        <li><code>&lt;main&gt;</code> — o conteúdo principal e único daquela página (só deve existir um por página).</li>
+        <li><code>&lt;section&gt;</code> — uma seção temática de conteúdo, geralmente com seu próprio título.</li>
+        <li><code>&lt;aside&gt;</code> — conteúdo relacionado, mas secundário: uma barra lateral, um box de dica, propaganda relacionada.</li>
+        <li><code>&lt;footer&gt;</code> — o rodapé de uma página ou seção: créditos, links de contato, direitos autorais.</li>
+      </ul>
+      <p>Visualmente, essas tags não fazem nada de especial por padrão — elas se comportam como uma <code>&lt;div&gt;</code> até você aplicar CSS. A diferença está no <strong>significado</strong> que elas carregam.</p>
+      <div class="code-block">
+        <span class="code-block__label">HTML</span>
+        <pre><code>&lt;!-- Esqueleto semântico de uma página completa --&gt;
+&lt;body&gt;
+  &lt;header&gt;
+    &lt;h1&gt;Padaria do Zé&lt;/h1&gt;
+    &lt;nav&gt;
+      &lt;a href="#cardapio"&gt;Cardápio&lt;/a&gt;
+      &lt;a href="#contato"&gt;Contato&lt;/a&gt;
+    &lt;/nav&gt;
+  &lt;/header&gt;
+
+  &lt;main&gt;
+    &lt;section id="cardapio"&gt;
+      &lt;h2&gt;Nosso cardápio&lt;/h2&gt;
+      &lt;p&gt;Pães, bolos e salgados fresquinhos todos os dias.&lt;/p&gt;
+    &lt;/section&gt;
+
+    &lt;aside&gt;
+      &lt;h2&gt;Horário de funcionamento&lt;/h2&gt;
+      &lt;p&gt;Segunda a sábado, das 6h às 19h.&lt;/p&gt;
+    &lt;/aside&gt;
+  &lt;/main&gt;
+
+  &lt;footer&gt;
+    &lt;p&gt;© 2026 Padaria do Zé&lt;/p&gt;
+  &lt;/footer&gt;
+&lt;/body&gt;</code></pre>
+      </div>
+      <div class="demo">
+        <header>
+          <h3 class="mt-0">Padaria do Zé</h3>
+          <nav><a class="link-inline" href="#cardapio-demo">Cardápio</a> &nbsp;·&nbsp; <a class="link-inline" href="#contato-demo">Contato</a></nav>
+        </header>
+        <main style="padding:0;display:block;">
+          <section id="cardapio-demo" style="margin-top:1rem;">
+            <h3>Nosso cardápio</h3>
+            <p>Pães, bolos e salgados fresquinhos todos os dias.</p>
+          </section>
+          <aside style="margin-top:1rem;">
+            <h3>Horário de funcionamento</h3>
+            <p>Segunda a sábado, das 6h às 19h.</p>
+          </aside>
+        </main>
+        <footer style="margin-top:1rem;border-top:none;">
+          <p>© 2026 Padaria do Zé</p>
+        </footer>
+      </div>
+
+      <div class="callout callout--dica">
+        <p class="callout__title">💡 Dica</p>
+        <p>Usar tags semânticas em vez de "div soup" (páginas cheias de <code>&lt;div&gt;</code> sem significado) ajuda leitores de tela a anunciar a estrutura da página ("navegação", "conteúdo principal", "rodapé") e ajuda o Google a entender o que é mais importante — o que pode melhorar o posicionamento nos resultados de busca (SEO). Semântica boa é acessibilidade e SEO andando juntos, de graça, só pela escolha certa da tag.</p>
+      </div>
+
+      <div class="callout callout--atencao">
+        <p class="callout__title">⚠️ Atenção</p>
+        <p>Um erro muito comum de quem está começando é usar <strong>mais de um <code>&lt;h1&gt;</code></strong> na mesma página, ou usar títulos "fora de ordem" (pular de <code>&lt;h2&gt;</code> direto para <code>&lt;h5&gt;</code> só porque o tamanho da fonte ficou bom). Lembre-se: a escolha do título deve seguir a <strong>hierarquia do conteúdo</strong>, não o tamanho visual — o tamanho você ajusta depois com CSS.</p>
+      </div>
+    </section>
+
+    <nav class="lesson-nav container" aria-label="Navegação entre aulas">
+      <a class="lesson-nav__link lesson-nav__link--prev" href="vscode.html">
+        <span class="lesson-nav__label">← Aula anterior</span>
+        <span class="lesson-nav__title">Visual Studio Code</span>
+      </a>
+      <a class="lesson-nav__link lesson-nav__link--next" href="css.html">
+        <span class="lesson-nav__label">Próxima aula →</span>
+        <span class="lesson-nav__title">CSS</span>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__grid">
+      <div>
+        <div class="brand"><span class="brand__mark" aria-hidden="true">&lt;/&gt;</span>codigozero</div>
+        <p>Curso gratuito e de código aberto de desenvolvimento web front-end, feito com HTML, CSS e JavaScript puro para quem está começando do absoluto zero.</p>
+      </div>
+      <div>
+        <h4>Curso</h4>
+        <ul>
+          <li><a href="html.html">HTML</a></li>
+          <li><a href="css.html">CSS</a></li>
+          <li><a href="javascript.html">JavaScript</a></li>
+          <li><a href="exercicios.html">Exercícios</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Recursos</h4>
+        <ul>
+          <li><a href="https://github.com/Frostbr00/codigozero" target="_blank" rel="noopener">Código no GitHub</a></li>
+          <li><a href="github-pages.html">Publicar seu site</a></li>
+          <li><a href="git-github.html">Git e GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container site-footer__bottom">
+      <span>© 2026 codigozero — Licença MIT</span>
+      <span>Feito com HTML, CSS e JavaScript puro</span>
+    </div>
+  </footer>
+
+  <button class="back-to-top" data-back-to-top aria-label="Voltar ao topo">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+
+  <script src="../js/search-data.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>
